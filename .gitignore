@@ -1,10 +1,10 @@
-# raw footage stays outside the repository
-*.MP4
-*.MOV
-*.mov
+# Raw footage (2–11 GB per clip) lives outside this repository.
+# Do not ignore by extension: on Windows, git's ignore matching is
+# case-insensitive, so a "*.MP4" rule would also swallow the encoded
+# lowercase .mp4 files in assets/video/.
 _thumbs/
 _subclips/
+.claude/
+__pycache__/
 .DS_Store
 Thumbs.db
-__pycache__/
-.claude/
