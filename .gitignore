@@ -1,0 +1,10 @@
+# raw footage stays outside the repository
+*.MP4
+*.MOV
+*.mov
+_thumbs/
+_subclips/
+.DS_Store
+Thumbs.db
+__pycache__/
+.claude/

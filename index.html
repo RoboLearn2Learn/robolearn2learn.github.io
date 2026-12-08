@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>L² — Let Agentic Robots Learn to Learn</title>
+<meta name="description" content="L² distils the process of learning itself into a transferable Meta Library, so a fresh agent can teach itself unfamiliar manipulation tasks. Learning to learn as a form of generalization in agentic robotics." />
+<meta name="theme-color" content="#050506" />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="L² — Let Agentic Robots Learn to Learn" />
+<meta property="og:description" content="A more generalizable robot is not one that has learned more, but one that has learned how to learn." />
+<meta property="og:url" content="https://robolearn2learn.github.io/" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23050506'/%3E%3Ctext x='19' y='28' font-family='Helvetica,Arial,sans-serif' font-size='18' font-weight='600' fill='%23f4f3f0' text-anchor='middle'%3EL%3Ctspan baseline-shift='super' font-size='11' fill='%23bfa173'%3E2%3C/tspan%3E%3C/text%3E%3C/svg%3E" />
+
+<link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="assets/css/site.css" />
+</head>
+<body>
+
+<a class="sr-only" href="#overview">Skip to content</a>
+
+<!-- ───────────────────────────── nav ───────────────────────────── -->
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#top">L<sup>2</sup></a>
+  <ul class="nav__links" id="nav-links">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#play">Play</a></li>
+    <li><a href="#player">Player</a></li>
+    <li><a href="#coach">Coach</a></li>
+    <li><a href="#sim">Simulation</a></li>
+    <li><a href="#real">Real World</a></li>
+    <li><a href="#cite">Cite</a></li>
+  </ul>
+  <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">Sections</button>
+  <div class="nav__bar" id="nav-bar"></div>
+</header>
+
+<main id="top">
+
+  <!-- ─────────────────────────── hero film ─────────────────────────── -->
+  <!-- Placeholder. To swap in the real film, replace .hero__ph with:
+       <video class="hero__media" autoplay muted loop playsinline preload="metadata"
+              poster="assets/img/hero-poster.jpg">
+         <source src="assets/video/hero.mp4" type="video/mp4">
+       </video>
+       and keep the .hero__shade element on top of it. -->
+  <!-- Opening film. Swap the source when the full hero cut is ready; keep the
+       poster, and keep autoplay/muted/loop/playsinline or mobile browsers
+       will refuse to play it inline. -->
+  <section class="hero band--dark" id="hero">
+    <video class="hero__media" autoplay muted loop playsinline preload="metadata"
+           poster="assets/img/hero-poster.jpg" aria-label="L² opening film">
+      <source src="assets/video/hero.mp4" type="video/mp4">
+    </video>
+    <div class="hero__shade"></div>
+    <div class="hero__mark"><b>L²</b> &nbsp;·&nbsp; 2026</div>
+    <a class="hero__cue" href="#overview" aria-label="Scroll to overview">
+      <i></i>
+      Scroll
+    </a>
+  </section>
+
+  <!-- ─────────────────────────── masthead ─────────────────────────── -->
+  <section class="masthead wrap" id="overview">
+    <p class="eyebrow">Under Review · 2026</p>
+
+    <h1>L<sup>2</sup>: Let Agentic Robots Learn to Learn</h1>
+
+    <p class="tagline">A more generalizable robot is not one that has learned more, but one that has learned how to learn.</p>
+
+    <!-- EDIT: authors, affiliations and links. Anonymous review build. -->
+    <p class="authors">
+      <span><a href="#">Author Name</a><sup>1</sup></span>
+      <span><a href="#">Author Name</a><sup>1</sup></span>
+      <span><a href="#">Author Name</a><sup>2</sup></span>
+      <span><a href="#">Author Name</a><sup>1</sup></span>
+      <span><a href="#">Author Name</a><sup>2</sup></span>
+      <span><a href="#">Author Name</a><sup>1</sup></span>
+      <span><a href="#">Author Name</a><sup>1</sup></span>
+      <span><a href="#">Author Name</a><sup>1,2,*</sup></span>
+    </p>
+
+    <p class="affil">
+      <b>¹</b> Institution One &nbsp;·&nbsp; <b>²</b> Institution Two &nbsp;·&nbsp; <b>*</b> Corresponding author
+    </p>
+
+    <nav class="actions" aria-label="Paper links">
+      <a class="btn btn--primary is-pending" aria-disabled="true">Paper <span class="soon">Soon</span></a>
+      <a class="btn is-pending" aria-disabled="true">arXiv <span class="soon">Soon</span></a>
+      <a class="btn" href="https://github.com/RoboLearn2Learn" target="_blank" rel="noopener">Code <span class="btn__arrow">↗</span></a>
+      <a class="btn is-pending" aria-disabled="true">Meta Library <span class="soon">Soon</span></a>
+      <a class="btn" href="#cite">BibTeX</a>
+    </nav>
+  </section>
+
+  <!-- ─────────────────────────── abstract ─────────────────────────── -->
+  <section class="abstract band wrap">
+    <div class="prose">
+      <h2>Abstract</h2>
+      <p class="lede">Agentic robots can learn new tasks through reasoning and interaction, yet the knowledge they accumulate stays bound to the tasks and scenes that produced it.</p>
+      <p>We argue that while learned solutions are context-bound, the <em>process</em> of learning them can be learned and generalized. Through autonomous play in simulation, multiple Player agents explore manipulation tasks, and their task-level learning and adaptation become the target of self-improvement. These experiences are distilled into reusable strategic and tactical guidance and consolidated into a Meta Library of transferable learning principles. At test time, a fresh agent draws on the library to guide its own exploration in unfamiliar settings.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>2.5×</b><span>Two-round solve rate</span></div>
+      <div class="stat"><b>13 / 13</b><span>Unseen real-world tasks solved</span></div>
+      <div class="stat"><b>1.2</b><span>Retries per task on hardware</span></div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── main film ─────────────────────────── -->
+  <section class="film band--dark sec" id="film">
+    <div class="wrap">
+      <!-- Placeholder. Swap for:
+           <div class="player" data-player>
+             <video preload="none" playsinline poster="assets/img/film-poster.jpg">
+               <source src="assets/video/film-main.mp4" type="video/mp4">
+             </video>
+             … controls are injected by site.js
+           </div> -->
+      <div class="player is-placeholder is-placeholder--flat">
+        <div class="ph-tag"><b>Main film</b>16:9 · with audio · 3–5 min<br />assets/video/film-main.mp4</div>
+      </div>
+      <figcaption>
+        <span><b>Learning to learn.</b> One agent, unfamiliar tasks, and a library it wrote for itself.</span>
+        <span class="tag">Film · 00:00</span>
+      </figcaption>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── 01 autonomous play ───────────────────────── -->
+  <section class="sec band--dark" id="play">
+    <div class="wrap">
+      <div class="sec__head">
+        <span class="idx">01</span>
+        <h2>Autonomous play</h2>
+        <p class="lede">Before any downstream task is specified, the system writes its own curriculum.</p>
+      </div>
+
+      <div class="sec__body prose">
+        <p>A <strong>Task Proposer</strong> reads the record of prior practice and decides what the system should attempt next. A <strong>Task Generator</strong> builds that task in simulation and validates it before anyone plays. No task list is authored by hand.</p>
+        <p>The result is a stream of practice that adapts to what has already been learned — pressing on weak spots, revisiting what failed, and widening the range of scenes and objects over time.</p>
+      </div>
+
+      <figure class="media media--tight">
+        <div class="is-placeholder">
+          <div class="ph-tag"><b>Task generation</b>16:9 · figure<br />figures/task_generation.png</div>
+        </div>
+        <figcaption>
+          <span><b>Task generation.</b> The proposer selects the next task from practice outcomes; the generator builds and validates it.</span>
+          <span class="tag">Fig. 1</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── 02 the player ───────────────────────── -->
+  <section class="sec" id="player">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <span class="idx">02</span>
+          <h2>Each run is an experiment</h2>
+          <div class="sec__body prose">
+            <p>A <strong>Player</strong> composes perception and control tools into an executable program, predicts what the run will do, then executes it and confronts the difference.</p>
+            <p>Failure is not a dead end but the richest signal in the loop: it is what the next attempt is built on, and what the coaches downstream are trained to read.</p>
+          </div>
+        </div>
+        <figure class="media">
+          <div class="frame">
+            <div class="is-placeholder">
+              <div class="ph-tag"><b>Player loop</b>16:9 · clip<br />assets/video/s02-player.mp4</div>
+            </div>
+          </div>
+          <figcaption>
+            <span><b>The learning loop.</b> Four frames of one placement run.</span>
+            <span class="tag">Fig. 2</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── 03 coach team ───────────────────────── -->
+  <section class="sec band--dark" id="coach">
+    <div class="wrap">
+      <div class="sec__head">
+        <span class="idx">03</span>
+        <h2>The coach team</h2>
+        <p class="lede">What a Player learns is captured as guidance, not as code.</p>
+      </div>
+
+      <div class="sec__body prose">
+        <p><strong>Assistant Coaches</strong> read a learning trace — attempts, failures, repairs — and extract strategic and tactical guidance. Each piece is validated in independent learning trials before it is worth anything.</p>
+        <p>A <strong>Global Coach</strong> then consolidates the accepted guidance across many Players into a single <strong>Meta Library</strong>: transferable principles about how to learn, free of the particular task that produced them.</p>
+      </div>
+
+      <figure class="media media--tight">
+        <div class="is-placeholder">
+          <div class="ph-tag"><b>Coach team</b>16:9 · figure<br />figures/AC_Coach.png</div>
+        </div>
+        <figcaption>
+          <span><b>The coach team.</b> Assistant Coaches derive guidance; the Global Coach consolidates it into the Meta Library.</span>
+          <span class="tag">Fig. 3</span>
+        </figcaption>
+      </figure>
+
+      <div class="gallery">
+        <figure class="tile">
+          <div class="frame"><div class="is-placeholder is-placeholder--4-3"><div class="ph-tag"><b>Strategic</b>4:3</div></div></div>
+          <figcaption class="tile__cap"><span>Planning before acting</span><em>Coach 01</em></figcaption>
+        </figure>
+        <figure class="tile">
+          <div class="frame"><div class="is-placeholder is-placeholder--4-3"><div class="ph-tag"><b>Tactical</b>4:3</div></div></div>
+          <figcaption class="tile__cap"><span>Recovering from a failed grasp</span><em>Coach 02</em></figcaption>
+        </figure>
+        <figure class="tile">
+          <div class="frame"><div class="is-placeholder is-placeholder--4-3"><div class="ph-tag"><b>Consolidation</b>4:3</div></div></div>
+          <figcaption class="tile__cap"><span>Merging guidance across Players</span><em>Coach 03</em></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── 04 simulation ───────────────────────── -->
+  <section class="sec" id="sim">
+    <div class="wrap">
+      <div class="sec__head">
+        <span class="idx">04</span>
+        <h2>Simulation</h2>
+        <p class="lede">Guidance that is frozen at play time still makes a fresh agent a faster learner.</p>
+      </div>
+
+      <div class="sec__body prose">
+        <p>On 40 single-arm <strong>LIBERO</strong> tasks, the two-round solve rate rises from <strong>22.5%</strong> to <strong>57.5%</strong>. On 50 bimanual <strong>RoboTwin 2.0</strong> tasks, from <strong>16.0%</strong> to <strong>40.0%</strong> — at least a 2.5× gain on both, under matched learning budgets.</p>
+        <p>The advantage holds at the end of the budget as well: guided agents solve more tasks, not just sooner.</p>
+      </div>
+
+      <div class="duo media--tight">
+        <figure class="media">
+          <div class="is-placeholder is-placeholder--4-3">
+            <div class="ph-tag"><b>LIBERO</b>4:3 · figure<br />figures/libero.png</div>
+          </div>
+          <figcaption><span><b>(a)</b> Cumulative solve fraction · <b>(b)</b> Rounds saved</span><span class="tag">Fig. 4</span></figcaption>
+        </figure>
+        <figure class="media">
+          <div class="is-placeholder is-placeholder--4-3">
+            <div class="ph-tag"><b>RoboTwin 2.0</b>4:3 · figure<br />figures/robotwin.png</div>
+          </div>
+          <figcaption><span><b>Bimanual</b> results with and without meta guidance</span><span class="tag">Fig. 5</span></figcaption>
+        </figure>
+      </div>
+
+      <figure class="media media--tight">
+        <div class="is-placeholder">
+          <div class="ph-tag"><b>Simulation reel</b>16:9 · clip<br />assets/video/s04-sim.mp4</div>
+        </div>
+        <figcaption><span><b>In simulation.</b> A guided agent revising a program across rounds.</span><span class="tag">Clip</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── 05 real world ───────────────────────── -->
+  <section class="sec band--dark" id="real">
+    <div class="wrap wrap--wide">
+      <div class="sec__head">
+        <span class="idx">05</span>
+        <h2>The same library, on hardware</h2>
+        <p class="lede">Acquired entirely in simulation, frozen, and then handed to a different embodiment.</p>
+      </div>
+
+      <div class="sec__body prose">
+        <p>All 13 unseen real-world tasks are solved by agents drawing on the frozen library — single-arm and bimanual, with an average of <strong>1.2 retries</strong> per task. Nothing is retrained for the physical robot.</p>
+      </div>
+
+      <!-- 13 tiles in the final page; delete the rest as assets land. -->
+      <div class="gallery">
+        <figure class="tile">
+          <div class="frame"><div class="is-placeholder is-placeholder--4-3"><div class="ph-tag"><b>Cloth folding</b>4:3</div></div></div>
+          <figcaption class="tile__cap"><span>Cloth folding</span><em>1 retry</em></figcaption>
+        </figure>
+        <figure class="tile">
+          <div class="frame"><div class="is-placeholder is-placeholder--4-3"><div class="ph-tag"><b>Block stacking</b>4:3</div></div></div>
+          <figcaption class="tile__cap"><span>Bimanual stacking</span><em>1 retry</em></figcaption>
+        </figure>
+        <figure class="tile">
+          <div class="frame"><div class="is-placeholder is-placeholder--4-3"><div class="ph-tag"><b>Light bulb</b>4:3</div></div></div>
+          <figcaption class="tile__cap"><span>Bulb threading</span><em>1 retry</em></figcaption>
+        </figure>
+        <figure class="tile">
+          <div class="frame"><div class="is-placeholder is-placeholder--4-3"><div class="ph-tag"><b>Test tube</b>4:3</div></div></div>
+          <figcaption class="tile__cap"><span>Tube insertion</span><em>2 retries</em></figcaption>
+        </figure>
+        <figure class="tile">
+          <div class="frame"><div class="is-placeholder is-placeholder--4-3"><div class="ph-tag"><b>Drawer</b>4:3</div></div></div>
+          <figcaption class="tile__cap"><span>Drawer opening</span><em>1 retry</em></figcaption>
+        </figure>
+        <figure class="tile">
+          <div class="frame"><div class="is-placeholder is-placeholder--4-3"><div class="ph-tag"><b>Basket</b>4:3</div></div></div>
+          <figcaption class="tile__cap"><span>Basket handover</span><em>1 retry</em></figcaption>
+        </figure>
+        <figure class="tile">
+          <div class="frame"><div class="is-placeholder is-placeholder--4-3"><div class="ph-tag"><b>Lemon</b>4:3</div></div></div>
+          <figcaption class="tile__cap"><span>Lemon pick &amp; place</span><em>2 retries</em></figcaption>
+        </figure>
+        <figure class="tile">
+          <div class="frame"><div class="is-placeholder is-placeholder--4-3"><div class="ph-tag"><b>Co-op lift</b>4:3</div></div></div>
+          <figcaption class="tile__cap"><span>Cooperative lifting</span><em>1 retry</em></figcaption>
+        </figure>
+        <figure class="tile">
+          <div class="frame"><div class="is-placeholder is-placeholder--4-3"><div class="ph-tag"><b>Garment</b>4:3</div></div></div>
+          <figcaption class="tile__cap"><span>Garment unfolding</span><em>1 retry</em></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── citation ───────────────────────── -->
+  <section class="cite wrap" id="cite">
+    <div class="prose">
+      <span class="idx">Cite</span>
+      <h2>BibTeX</h2>
+    </div>
+    <div class="cite__card prose">
+      <button class="cite__copy" type="button" data-copy>Copy</button>
+      <pre><code id="bibtex">@inproceedings{l2_learn_to_learn,
+  title     = {L$^2$: Let Agentic Robots Learn to Learn},
+  author    = {Author, One and Author, Two and Author, Three},
+  booktitle = {Under review},
+  year      = {2026},
+  note      = {Project page: https://robolearn2learn.github.io}
+}</code></pre>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="foot__mark" href="#top">L<sup>2</sup></a>
+    <span>Learning to learn, in simulation and on hardware.</span>
+    <span class="foot__note"><i>●</i> RoboLearn2Learn · 2026</span>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

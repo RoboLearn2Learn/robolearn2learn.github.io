@@ -1,0 +1,246 @@
+/* L² project page — 4 behaviours, no dependencies.
+   1. nav reveal + gold progress line + current-section mark
+   2. section reveal on first entry
+   3. ambient clips play only while on screen
+   4. custom minimal player for any .player that contains a <video>
+   Everything degrades to a readable static page without JS. */
+(() => {
+  "use strict";
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ── nav ─────────────────────────────────────────────────────── */
+  const nav = document.getElementById("nav");
+  const bar = document.getElementById("nav-bar");
+  const hero = document.getElementById("hero");
+  const toggle = nav && nav.querySelector(".nav__toggle");
+  const links = Array.from(document.querySelectorAll(".nav__links a"));
+
+  if (toggle) {
+    toggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+    links.forEach(a => a.addEventListener("click", () => {
+      nav.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+    }));
+  }
+
+  const scrollState = () => {
+    const y = window.scrollY;
+    const heroH = hero ? hero.offsetHeight : window.innerHeight;
+    nav.classList.toggle("is-visible", y > heroH - 120);
+
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
+  };
+
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { scrollState(); ticking = false; });
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  scrollState();
+
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        links.forEach(a => a.classList.toggle("is-current", a.hash === "#" + e.target.id));
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    document.querySelectorAll("main section[id]").forEach(s => io.observe(s));
+  }
+
+  /* ── reveal ──────────────────────────────────────────────────── */
+  if (!reduced && "IntersectionObserver" in window) {
+    const targets = document.querySelectorAll(
+      ".sec__head, .sec__body, .abstract .prose, .stats, .media, .split > *, .tile, .cite__card"
+    );
+    const ro = new IntersectionObserver((entries, obs) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("is-in");
+        obs.unobserve(e.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+
+    targets.forEach((el, i) => {
+      el.classList.add("reveal");
+      if (el.parentElement && el.parentElement.classList.contains("gallery")) {
+        el.setAttribute("data-delay", String(i % 3));
+      }
+      ro.observe(el);
+    });
+  }
+
+  /* ── hero film ───────────────────────────────────────────────── */
+  const heroVideo = hero && hero.querySelector("video.hero__media");
+  if (heroVideo) {
+    const ready = () => hero.classList.add("is-ready");
+    if (heroVideo.readyState >= 2) ready();
+    else heroVideo.addEventListener("canplay", ready, { once: true });
+    const p = heroVideo.play();
+    if (p && p.catch) p.catch(() => {}); // autoplay may be refused; poster stays
+  }
+
+  /* ── ambient clips ───────────────────────────────────────────── */
+  if ("IntersectionObserver" in window) {
+    const clips = document.querySelectorAll(".tile video, .gallery video, .media video");
+    if (clips.length) {
+      const vo = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          const v = e.target;
+          if (e.isIntersecting) {
+            const p = v.play();
+            if (p && p.catch) p.catch(() => {});
+          } else {
+            v.pause();
+          }
+        });
+      }, { threshold: 0.25 });
+      clips.forEach(v => {
+        v.muted = true;
+        v.loop = true;
+        v.setAttribute("playsinline", "");
+        vo.observe(v);
+      });
+    }
+  }
+
+  /* ── minimal player ──────────────────────────────────────────── */
+  const ICON = {
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',
+    sound: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2-3.7v7.4a4.5 4.5 0 0 0 2-3.7z"/></svg>',
+    mute: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm13.6 3 2.4-2.4-1.2-1.2L16.4 10.8 14 8.4l-1.2 1.2 2.4 2.4-2.4 2.4 1.2 1.2 2.4-2.4 2.4 2.4 1.2-1.2z"/></svg>',
+    full: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2H6v3H4zm11-5h5v5h-2V6h-3V4zM4 15h2v3h3v2H4v-5zm14 0h2v5h-5v-2h3v-3z"/></svg>',
+    big: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M26 21v22l16-11z" fill="currentColor" stroke="none"/></svg>'
+  };
+
+  const fmt = s => {
+    if (!isFinite(s) || s < 0) s = 0;
+    const m = Math.floor(s / 60);
+    const r = Math.floor(s % 60);
+    return m + ":" + String(r).padStart(2, "0");
+  };
+
+  document.querySelectorAll(".player").forEach(player => {
+    const video = player.querySelector("video");
+    if (!video) return; // placeholder state: leave it alone
+
+    player.classList.add("is-paused");
+    player.insertAdjacentHTML("beforeend",
+      '<button class="player__badge" type="button" aria-label="Play film">' + ICON.big + "</button>" +
+      '<div class="player__ui">' +
+        '<button class="player__btn" type="button" data-act="play" aria-label="Play">' + ICON.play + "</button>" +
+        '<div class="player__track" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">' +
+          '<div class="player__fill"></div>' +
+        "</div>" +
+        '<span class="player__time">0:00 / 0:00</span>' +
+        '<button class="player__btn" type="button" data-act="mute" aria-label="Mute">' + ICON.sound + "</button>" +
+        '<button class="player__btn" type="button" data-act="full" aria-label="Fullscreen">' + ICON.full + "</button>" +
+      "</div>"
+    );
+
+    const btn = player.querySelector('[data-act="play"]');
+    const muteBtn = player.querySelector('[data-act="mute"]');
+    const fsBtn = player.querySelector('[data-act="full"]');
+    const badge = player.querySelector(".player__badge");
+    const track = player.querySelector(".player__track");
+    const fill = player.querySelector(".player__fill");
+    const time = player.querySelector(".player__time");
+
+    const paint = () => {
+      const d = video.duration || 0;
+      const pct = d ? (video.currentTime / d) * 100 : 0;
+      fill.style.width = pct + "%";
+      track.setAttribute("aria-valuenow", String(Math.round(pct)));
+      time.textContent = fmt(video.currentTime) + " / " + fmt(d);
+    };
+
+    const togglePlay = () => {
+      if (video.paused) {
+        const p = video.play();
+        if (p && p.catch) p.catch(() => {});
+      } else {
+        video.pause();
+      }
+    };
+
+    const sync = () => {
+      const playing = !video.paused;
+      player.classList.toggle("is-playing", playing);
+      player.classList.toggle("is-paused", !playing);
+      btn.innerHTML = playing ? ICON.pause : ICON.play;
+      btn.setAttribute("aria-label", playing ? "Pause" : "Play");
+    };
+
+    badge.addEventListener("click", togglePlay);
+    btn.addEventListener("click", togglePlay);
+    video.addEventListener("click", togglePlay);
+    video.addEventListener("play", sync);
+    video.addEventListener("pause", sync);
+    video.addEventListener("timeupdate", paint);
+    video.addEventListener("loadedmetadata", paint);
+    video.addEventListener("ended", () => { player.classList.add("is-paused"); });
+
+    muteBtn.addEventListener("click", () => {
+      video.muted = !video.muted;
+      muteBtn.innerHTML = video.muted ? ICON.mute : ICON.sound;
+      muteBtn.setAttribute("aria-label", video.muted ? "Unmute" : "Mute");
+    });
+
+    fsBtn.addEventListener("click", () => {
+      const box = player;
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (box.requestFullscreen) box.requestFullscreen();
+    });
+
+    const seek = e => {
+      const r = track.getBoundingClientRect();
+      const x = Math.min(Math.max(e.clientX - r.left, 0), r.width);
+      if (video.duration) video.currentTime = (x / r.width) * video.duration;
+    };
+    let dragging = false;
+    track.addEventListener("pointerdown", e => { dragging = true; track.setPointerCapture(e.pointerId); seek(e); });
+    track.addEventListener("pointermove", e => { if (dragging) seek(e); });
+    track.addEventListener("pointerup", e => { dragging = false; track.releasePointerCapture(e.pointerId); });
+    track.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight") video.currentTime = Math.min(video.currentTime + 5, video.duration || 0);
+      if (e.key === "ArrowLeft") video.currentTime = Math.max(video.currentTime - 5, 0);
+    });
+
+    paint();
+    sync();
+  });
+
+  /* ── copy bibtex ─────────────────────────────────────────────── */
+  document.querySelectorAll("[data-copy]").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const code = document.getElementById("bibtex");
+      if (!code) return;
+      const text = code.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      const old = btn.textContent;
+      btn.textContent = "Copied";
+      setTimeout(() => { btn.textContent = old; }, 1600);
+    });
+  });
+})();
