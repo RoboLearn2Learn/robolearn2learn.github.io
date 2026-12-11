@@ -1086,3 +1086,5 @@ figcaption .tag {
 
 /* keep the inline L² from opening up its line */
 .abstract .prose sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
+/* no one-word last lines: balance the paragraph's final lines */
+.abstract .prose p { text-wrap: pretty; }
