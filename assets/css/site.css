@@ -657,8 +657,7 @@ h1 sup {
 /* ---------- abstract ---------- */
 .abstract { padding-block: clamp(26px, 3vw, 40px); }
 .abstract .prose {
-  text-align: justify;
-  hyphens: auto;
+  text-align: left;
   max-width: 720px;
   font-size: clamp(15px, 1.04vw, 16px);
   line-height: 1.66;
