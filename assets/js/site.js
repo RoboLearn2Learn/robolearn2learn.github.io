@@ -27,6 +27,20 @@
     }));
   }
 
+  /* hero stage — --p runs 0 → 1 across the extra pinned viewport. It drives
+     the radial mask, the title layer and the film's slow push-in, all in CSS. */
+  let heroLast = -1;
+  const heroStage = () => {
+    if (!hero || reduced) return;
+    const span = hero.offsetHeight - window.innerHeight;
+    let p = span > 0 ? -hero.getBoundingClientRect().top / span : 0;
+    p = p < 0 ? 0 : p > 1 ? 1 : p;
+    p = p * p * (3 - 2 * p);              // smoothstep: gentler at both ends
+    if (Math.abs(p - heroLast) < 0.0008) return;
+    heroLast = p;
+    hero.style.setProperty("--p", p.toFixed(4));
+  };
+
   const scrollState = () => {
     const y = window.scrollY;
     const heroH = hero ? hero.offsetHeight : window.innerHeight;
@@ -34,6 +48,8 @@
 
     const max = document.documentElement.scrollHeight - window.innerHeight;
     if (bar) bar.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
+
+    heroStage();
   };
 
   let ticking = false;

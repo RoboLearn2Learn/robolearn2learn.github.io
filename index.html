@@ -42,59 +42,61 @@
 <main id="top">
 
   <!-- ─────────────────────────── hero film ─────────────────────────── -->
-  <!-- Placeholder. To swap in the real film, replace .hero__ph with:
-       <video class="hero__media" autoplay muted loop playsinline preload="metadata"
-              poster="assets/img/hero-poster.jpg">
-         <source src="assets/video/hero.mp4" type="video/mp4">
-       </video>
-       and keep the .hero__shade element on top of it. -->
-  <!-- Opening film. Swap the source when the full hero cut is ready; keep the
-       poster, and keep autoplay/muted/loop/playsinline or mobile browsers
-       will refuse to play it inline. -->
+  <!-- The film is pinned for one extra viewport height. site.js writes --p
+       (0 → 1) as you scroll; --p drives both the radial mask (.hero__veil)
+       and the title layer (.hero__title), so stage one is the film and
+       stage two is the lit title page. Keep autoplay/muted/loop/playsinline
+       or mobile browsers refuse to play it inline. -->
   <section class="hero band--dark" id="hero">
-    <video class="hero__media" autoplay muted loop playsinline preload="metadata"
-           poster="assets/img/hero-poster.jpg" aria-label="L² opening film">
-      <source src="assets/video/hero.mp4" type="video/mp4">
-    </video>
-    <div class="hero__shade"></div>
-    <div class="hero__mark"><b>L²</b> &nbsp;·&nbsp; 2026</div>
-    <a class="hero__cue" href="#overview" aria-label="Scroll to overview">
-      <i></i>
-      Scroll
-    </a>
+    <div class="hero__pin">
+      <video class="hero__media" autoplay muted loop playsinline preload="auto"
+             poster="assets/img/hero-poster.jpg" aria-label="L² opening film">
+        <source src="assets/video/hero.mp4" type="video/mp4">
+      </video>
+      <div class="hero__veil" aria-hidden="true"></div>
+
+      <div class="hero__title">
+        <p class="hero__wordmark">L<sup>2</sup></p>
+        <p class="hero__name">Let Agentic Robots Learn to Learn</p>
+        <p class="hero__insight">A more generalizable robot is not one that has learned more, but one that has learned how to learn.</p>
+      </div>
+
+      <div class="hero__mark"><b>L²</b> &nbsp;·&nbsp; 2026</div>
+      <a class="hero__cue" href="#overview" aria-label="Scroll to overview">
+        <i></i>
+        Scroll
+      </a>
+    </div>
   </section>
 
   <!-- ─────────────────────────── masthead ─────────────────────────── -->
   <section class="masthead wrap" id="overview">
-    <p class="eyebrow">Under Review · 2026</p>
+    <h1><i>L</i><sup>2</sup>: Let Agentic Robots Learn to Learn</h1>
 
-    <h1>L<sup>2</sup>: Let Agentic Robots Learn to Learn</h1>
-
-    <p class="tagline">A more generalizable robot is not one that has learned more, but one that has learned how to learn.</p>
-
-    <!-- EDIT: authors, affiliations and links. Anonymous review build. -->
+    <!-- EDIT: real names, affiliations and author order. -->
     <p class="authors">
-      <span><a href="#">Author Name</a><sup>1</sup></span>
-      <span><a href="#">Author Name</a><sup>1</sup></span>
-      <span><a href="#">Author Name</a><sup>2</sup></span>
-      <span><a href="#">Author Name</a><sup>1</sup></span>
-      <span><a href="#">Author Name</a><sup>2</sup></span>
-      <span><a href="#">Author Name</a><sup>1</sup></span>
-      <span><a href="#">Author Name</a><sup>1</sup></span>
-      <span><a href="#">Author Name</a><sup>1,2,*</sup></span>
+      <span>Author One<sup>1</sup></span>
+      <span>Author Two<sup>1</sup></span>
+      <span>Author Three<sup>2</sup></span>
+      <span>Author Four<sup>1</sup></span>
+      <span>Author Five<sup>2</sup></span>
+      <span>Author Six<sup>1</sup></span>
+      <span>Author Seven<sup>1</sup></span>
+      <span>Author Eight<sup>1,2,*</sup></span>
     </p>
 
     <p class="affil">
       <b>¹</b> Institution One &nbsp;·&nbsp; <b>²</b> Institution Two &nbsp;·&nbsp; <b>*</b> Corresponding author
     </p>
 
-    <nav class="actions" aria-label="Paper links">
-      <a class="btn btn--primary is-pending" aria-disabled="true">Paper <span class="soon">Soon</span></a>
-      <a class="btn is-pending" aria-disabled="true">arXiv <span class="soon">Soon</span></a>
-      <a class="btn" href="https://github.com/RoboLearn2Learn" target="_blank" rel="noopener">Code <span class="btn__arrow">↗</span></a>
-      <a class="btn is-pending" aria-disabled="true">Meta Library <span class="soon">Soon</span></a>
-      <a class="btn" href="#cite">BibTeX</a>
-    </nav>
+    <!-- EDIT: every button is a placeholder — no href until the links exist. -->
+    <div class="actions" aria-label="Paper and code links">
+      <span class="btn btn--primary is-pending">Paper <span class="soon">Soon</span></span>
+      <span class="btn is-pending">arXiv <span class="soon">Soon</span></span>
+      <span class="btn is-pending">Code <span class="soon">Soon</span></span>
+      <span class="btn is-pending">Meta Library <span class="soon">Soon</span></span>
+      <span class="btn is-pending">BibTeX <span class="soon">Soon</span></span>
+    </div>
   </section>
 
   <!-- ─────────────────────────── abstract ─────────────────────────── -->
@@ -330,7 +332,6 @@
       <pre><code id="bibtex">@inproceedings{l2_learn_to_learn,
   title     = {L$^2$: Let Agentic Robots Learn to Learn},
   author    = {Author, One and Author, Two and Author, Three},
-  booktitle = {Under review},
   year      = {2026},
   note      = {Project page: https://robolearn2learn.github.io}
 }</code></pre>

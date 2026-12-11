@@ -217,44 +217,166 @@ p:last-child { margin-bottom: 0; }
 }
 
 /* ---------- hero ---------- */
+/* Two stages in one pinned section: the film (--p: 0) and the title layer
+   (--p: 1). site.js writes --p on scroll; every rule below is a function
+   of it, so the mask and the title move together without a class dance. */
 .hero {
   position: relative;
-  height: 100svh;
-  min-height: 560px;
+  height: 180svh;        /* one extra viewport of scroll drives the reveal */
   background: var(--night);
-  overflow: hidden;
 }
+
+.hero__pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--night);
+  isolation: isolate;
+}
+
 .hero__media {
   position: absolute;
   inset: 0;
+  z-index: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;   /* the film is 16:9 and carries its own title:
-                            never crop it; the letterbox is the page black */
+  object-fit: cover;     /* now that the film is a graded montage with no
+                            baked-in title, filling the frame beats letterboxing */
+  object-position: center;
   background: var(--night);
   opacity: 0;
-  transition: opacity 0.4s var(--ease);
+  transition: opacity 0.6s var(--ease);
+  /* as the title arrives the film defocuses and drops in exposure — a camera
+     opening on a title rather than a filter laid over a picture. The blur is
+     what makes the type safe: it removes the local contrast (a white bulb,
+     a white table) that a purely darkening mask cannot. */
+  filter: blur(calc(var(--p, 0) * 1.15vw))
+          brightness(calc(1 - 0.55 * var(--p, 0)))
+          saturate(calc(1 - 0.20 * var(--p, 0)));
+  transform: scale(calc(1 + 0.05 * var(--p, 0)));   /* push in, and cover the blur bleed */
+  transform-origin: 50% 50%;
+  will-change: transform, filter;
 }
 .hero.is-ready .hero__media { opacity: 1; }
 
-.hero__shade {
+/* permanent scrim: keeps the cue and the mark legible over a bright frame */
+.hero__pin::after {
+  content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
   pointer-events: none;
+  background: linear-gradient(180deg,
+    rgba(5, 5, 6, 0.42) 0%,
+    rgba(5, 5, 6, 0) 18%,
+    rgba(5, 5, 6, 0) 62%,
+    rgba(5, 5, 6, 0.80) 100%);
+}
+
+/* the mask: a soft pool of light in the middle, black at the edges. Ten stops
+   on a smooth curve — a two-stop radial shows its shoulder as a ring, which
+   is what makes a vignette look like a filter rather than lighting. */
+.hero__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: calc(var(--p, 0) * 1.4);
   background:
-    radial-gradient(120% 70% at 50% 108%, rgba(5, 5, 6, 0.94) 0%, rgba(5, 5, 6, 0.5) 42%, rgba(5, 5, 6, 0) 72%),
-    linear-gradient(180deg, rgba(5, 5, 6, 0.42) 0%, rgba(5, 5, 6, 0) 22%, rgba(5, 5, 6, 0) 66%, rgba(5, 5, 6, 0.78) 100%);
+    radial-gradient(ellipse 64% 66% at 50% 47%,
+      rgba(5, 5, 6, 0.00) 0%,
+      rgba(5, 5, 6, 0.03) 20%,
+      rgba(5, 5, 6, 0.09) 32%,
+      rgba(5, 5, 6, 0.19) 43%,
+      rgba(5, 5, 6, 0.34) 54%,
+      rgba(5, 5, 6, 0.52) 64%,
+      rgba(5, 5, 6, 0.72) 74%,
+      rgba(5, 5, 6, 0.88) 84%,
+      rgba(5, 5, 6, 0.97) 93%,
+      var(--night) 100%);
+}
+
+.hero__title {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 1.5vw, 20px);
+  padding: 0 var(--pad);
+  text-align: center;
+  color: var(--on-night);
+  pointer-events: none;
+  opacity: calc((var(--p, 0) - 0.40) * 3.1);
+  transform: translateY(calc((1 - var(--p, 0)) * 20px));
+}
+.hero__wordmark {
+  margin: 0;
+  font-size: clamp(84px, 14vw, 208px);
+  line-height: 0.88;
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  text-indent: -0.055em;   /* optically centres the L: it has no right side bearing */
+  text-shadow:
+    0 0 2px rgba(5, 5, 6, 0.55),
+    0 0 26px rgba(5, 5, 6, 0.5),
+    0 0 90px rgba(5, 5, 6, 0.45);
+}
+.hero__wordmark sup {
+  position: relative;
+  top: -0.92em;
+  margin-left: -0.20em;
+  font-size: 0.34em;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--gold);
+}
+/* the film is never fully predictable: a bulb, a white table, a bright frame.
+   A tight halo behind each glyph keeps the type readable on any of them
+   without darkening the middle of the frame. */
+.hero__name,
+.hero__insight {
+  text-shadow:
+    0 0 1px rgba(5, 5, 6, 0.95),
+    0 0 10px rgba(5, 5, 6, 0.92),
+    0 0 26px rgba(5, 5, 6, 0.85),
+    0 0 52px rgba(5, 5, 6, 0.7);
+}
+.hero__name {
+  margin: 0;
+  font-size: clamp(11px, 1.15vw, 15px);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(244, 243, 240, 0.88);
+  text-wrap: balance;
+  text-shadow: 0 1px 26px rgba(5, 5, 6, 0.9);
+}
+.hero__insight {
+  margin: 0;
+  max-width: 34ch;
+  font-size: clamp(13.5px, 1.2vw, 17px);
+  line-height: 1.6;
+  letter-spacing: -0.011em;
+  color: rgba(244, 243, 240, 0.72);
+  text-wrap: balance;
+  text-shadow: 0 1px 24px rgba(5, 5, 6, 0.9);
 }
 
 .hero__mark {
   position: absolute;
   left: var(--pad);
   bottom: 30px;
+  z-index: 4;
   color: rgba(244, 243, 240, 0.7);
   font-family: "JBM", ui-monospace, monospace;
   font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
+  opacity: calc(1 - var(--p, 0) * 2.2);
 }
 .hero__mark b { color: var(--on-night); font-weight: 500; }
 
@@ -262,6 +384,7 @@ p:last-child { margin-bottom: 0; }
   position: absolute;
   left: 50%;
   bottom: 26px;
+  z-index: 4;
   transform: translateX(-50%);
   display: flex;
   flex-direction: column;
@@ -273,6 +396,7 @@ p:last-child { margin-bottom: 0; }
   letter-spacing: 0.22em;
   text-transform: uppercase;
   text-decoration: none;
+  opacity: calc(1 - var(--p, 0) * 2.2);
 }
 .hero__cue i {
   display: block;
@@ -288,9 +412,39 @@ p:last-child { margin-bottom: 0; }
   100% { transform: scaleY(0); transform-origin: bottom; }
 }
 
-@media (max-width: 700px) {
-  .hero { height: 62svh; min-height: 420px; }
+/* no pinning where the viewport is short or narrow, or where motion is not
+   wanted: stack the film and the title instead of asking for a scroll gesture.
+   A 16:9 frame cropped to a portrait screen is an unreadable close-up, so the
+   film keeps its aspect here and the type sits under it on the page black. */
+@media (max-width: 700px), (max-height: 520px), (prefers-reduced-motion: reduce) {
+  .hero { height: auto; }
+  .hero__pin {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    overflow: visible;
+  }
+  .hero__media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    transform: none;
+    filter: none;
+  }
+  .hero__veil,
+  .hero__pin::after,
+  .hero__mark,
   .hero__cue { display: none; }
+  .hero__title {
+    position: relative;
+    inset: auto;
+    opacity: 1;
+    transform: none;
+    padding: clamp(36px, 9vw, 60px) var(--pad) clamp(48px, 12vw, 76px);
+  }
 }
 
 /* ---------- masthead ---------- */
@@ -333,6 +487,33 @@ h1 sup {
   color: var(--gold);
   letter-spacing: -0.01em;
   top: -1.05em;
+}
+
+/* the title is short enough to sit on one line; size it off the viewport so it
+   never needs to wrap above a phone, then let it break only when it must.
+   16.53 = the measured width of the string in ems, so 5.2vw stays inside the
+   column at every width down to the phone breakpoint. */
+.masthead h1 {
+  margin-top: 0;
+  max-width: none;
+  font-size: clamp(24px, 5.2vw, 60px);
+  line-height: 1.08;
+  letter-spacing: -0.034em;
+  white-space: nowrap;
+}
+.masthead h1 i {
+  font-style: italic;
+  font-weight: 500;
+  padding-right: 0.02em;
+}
+@media (max-width: 520px) {
+  .masthead h1 {
+    white-space: normal;
+    max-width: 15ch;
+    margin-inline: auto;
+    font-size: clamp(28px, 8vw, 40px);
+    text-wrap: balance;
+  }
 }
 
 .tagline {

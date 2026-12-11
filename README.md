@@ -8,7 +8,7 @@ Hand-written static HTML/CSS/JS. No build step, no framework, no external CDN.
 ```
 index.html               the whole page
 assets/css/site.css      design tokens + every component
-assets/js/site.js        nav, reveal, ambient clips, player, copy
+assets/js/site.js        hero stage, nav, reveal, ambient clips, player, copy
 assets/fonts/            Inter Variable, JetBrains Mono (SIL OFL, self-hosted)
 assets/img/              posters, figures, hero-poster.jpg
 assets/video/            encoded mp4s
@@ -62,8 +62,8 @@ Three colours, and that is the end of the palette.
 - Ink `#0a0a0a` on paper `#ffffff`, with `#f5f5f7` for flat blocks.
 - Gold `#bfa173` only for: section index numbers, the nav progress line, the
   superscript 2 in the wordmark, and hover underlines.
-- Red `#c8352b` in at most three places on the page: the "under review" dot,
-  a failure marker in comparison media, and the footer dot.
+- Red `#c8352b` in at most three places on the page: a failure marker in
+  comparison media, and the footer dot.
 
 Dark bands (`.band--dark`) are `#050506`, the same black as the opening film.
 They invert automatically through CSS variables — do not write dark-specific
