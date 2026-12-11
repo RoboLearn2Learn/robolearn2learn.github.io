@@ -657,7 +657,8 @@ h1 sup {
 /* ---------- abstract ---------- */
 .abstract { padding-block: clamp(26px, 3vw, 40px); }
 .abstract .prose {
-  text-align: left;
+  text-align: justify;
+  hyphens: auto;
   max-width: 720px;
   font-size: clamp(15px, 1.04vw, 16px);
   line-height: 1.66;
@@ -1086,4 +1087,4 @@ figcaption .tag {
 /* keep the inline L² from opening up its line */
 .abstract .prose sup { font-size: 0.68em; line-height: 0; vertical-align: 0.42em; }
 /* no one-word last lines: balance the paragraph's final lines */
-.abstract .prose p { text-wrap: pretty; }
+.abstract .prose p { text-wrap: wrap; }
