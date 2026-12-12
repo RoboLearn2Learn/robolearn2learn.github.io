@@ -713,11 +713,36 @@ h2 + .lede { margin-top: 18px; }
 
 .sec__body { margin-top: 26px; }
 .sec__body p { color: var(--ink-2); }
+/* left-aligned, so 'pretty' only rebalances line breaks and never stretches spacing */
+.sec__body p, figcaption span { text-wrap: pretty; }
+.sec__head .lede { text-wrap: balance; }
 .sec__body strong { color: var(--ink); font-weight: 500; }
 
 /* one left rail: head, lede and body share the same measure and left edge */
 .sec__head { max-width: var(--w-prose); }
 .sec__body.prose { margin-inline: 0; max-width: var(--w-prose); }
+/* method sections: title + lede on the left, body on the right, both columns
+   spanning the same width as the video below so every edge lines up */
+.sec__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(40px, 6vw, 88px);
+  align-items: start;
+}
+.sec__intro .sec__head { max-width: none; }
+.sec__intro .sec__head .lede {
+  max-width: 34ch;
+  font-size: clamp(19px, 1.65vw, 23px);
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--ink) 84%, transparent);
+  text-wrap: balance;
+}
+.sec__intro .sec__body p { font-size: clamp(16.5px, 1.25vw, 18px); line-height: 1.68; }
+.sec__intro .sec__body { margin-top: 0; padding-top: var(--intro-offset, 47px); max-width: none; }
+@media (max-width: 820px) {
+  .sec__intro { grid-template-columns: 1fr; }
+  .sec__intro .sec__body { padding-top: 26px; }
+}
 .sec__head--center { text-align: center; max-width: none; }
 .sec__head--center h2,
 .sec__head--center .lede { margin-inline: auto; }
@@ -893,7 +918,8 @@ figcaption .tag {
 }
 
 /* ---------- film (main video + player) ---------- */
-.film { padding-block: var(--sec-y); }
+/* white, continuing the abstract; the dark bands start at 01 */
+.film { padding-block: clamp(20px, 2.4vw, 36px) var(--sec-y); }
 .player {
   position: relative;
   border-radius: var(--r-media);
@@ -995,6 +1021,12 @@ figcaption .tag {
 }
 .player__badge:hover svg { transform: scale(1.06); }
 .player.is-playing .player__badge { display: none; }
+/* method loops: the animation draws its own step bar along the bottom, so the
+   controls appear only on hover / keyboard focus instead of whenever paused */
+.player--loop.is-paused .player__ui { opacity: 0; }
+.player--loop:hover .player__ui,
+.player--loop:focus-within .player__ui { opacity: 1; }
+.player--loop .player__badge svg { width: 54px; height: 54px; }
 
 /* ---------- citation ---------- */
 .cite { padding-block: var(--sec-y); }

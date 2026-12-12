@@ -23,10 +23,10 @@ All text is in `index.html`, in page order. Section markers:
 |------------|---------------------------|
 | `#hero`    | opening film              |
 | `#overview`| title, authors, links, abstract, key numbers |
-| `#film`    | main film                 |
-| `#play`    | 01 autonomous play        |
-| `#player`  | 02 the player             |
-| `#coach`   | 03 the coach team         |
+| `#film`    | main film (white, like the abstract; dark bands start at `#play`) |
+| `#play`    | 01 autonomous play — short `s01-play.mp4` |
+| `#player`  | 02 the player — short `s02-player.mp4` |
+| `#coach`   | 03 the coach team — short `s03-coach.mp4` |
 | `#sim`     | 04 simulation             |
 | `#real`    | 05 real world             |
 | `#cite`    | BibTeX                    |
@@ -54,6 +54,10 @@ raw footage (2–11 GB per clip) lives outside this repository on purpose.
 
 Videos are `preload="none"` with a poster; `site.js` plays them only while
 they are on screen. Keep every clip silent except the main film.
+
+The three method shorts (`s01-play`, `s02-player`, `s03-coach`) are rendered
+animations whose source lives outside this repository, in `L2L/method/shorts/`
+(see its README). They are H.264 1080p60 loops that fade to black at both ends.
 
 ## Colour discipline
 

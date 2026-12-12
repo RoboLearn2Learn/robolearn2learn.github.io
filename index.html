@@ -116,21 +116,17 @@
   </section>
 
   <!-- ─────────────────────────── main film ─────────────────────────── -->
-  <section class="film band--dark sec" id="film">
+  <section class="film band sec" id="film">
     <div class="wrap">
-      <!-- Placeholder. Swap for:
-           <div class="player" data-player>
-             <video preload="none" playsinline poster="assets/img/film-poster.jpg">
-               <source src="assets/video/film-main.mp4" type="video/mp4">
-             </video>
-             … controls are injected by site.js
-           </div> -->
-      <div class="player is-placeholder is-placeholder--flat">
-        <div class="ph-tag"><b>Main film</b>16:9 · with audio · 3–5 min<br />assets/video/film-main.mp4</div>
+      <!-- controls are injected by site.js -->
+      <div class="player" data-player>
+        <video preload="metadata" playsinline poster="assets/img/film-poster.jpg">
+          <source src="assets/video/film-main.mp4" type="video/mp4">
+        </video>
       </div>
       <figcaption>
         <span><b>Learning to learn.</b> One agent, unfamiliar tasks, and a library it wrote for itself.</span>
-        <span class="tag">Film · 00:00</span>
+        <span class="tag">Film · 5:24</span>
       </figcaption>
     </div>
   </section>
@@ -138,23 +134,27 @@
   <!-- ───────────────────────── 01 autonomous play ───────────────────────── -->
   <section class="sec band--dark" id="play">
     <div class="wrap">
-      <div class="sec__head">
-        <span class="idx">01</span>
-        <h2>Autonomous play</h2>
-        <p class="lede">Before any downstream task is specified, the system writes its own curriculum.</p>
-      </div>
+      <div class="sec__intro">
+        <div class="sec__head">
+          <span class="idx">01</span>
+          <h2>Autonomous Play</h2>
+          <p class="lede">No target task is given in advance. The system chooses what to&nbsp;practice&nbsp;itself.</p>
+        </div>
 
-      <div class="sec__body prose">
-        <p>A <strong>Task Proposer</strong> reads the record of prior practice and decides what the system should attempt next. A <strong>Task Generator</strong> builds that task in simulation and validates it before anyone plays. No task list is authored by hand.</p>
-        <p>The result is a stream of practice that adapts to what has already been learned — pressing on weak spots, revisiting what failed, and widening the range of scenes and objects over time.</p>
+        <div class="sec__body prose">
+          <p>A <strong>Task Proposer</strong> picks what to practice next, favoring uncovered task families, tasks that still fail, and solved tasks worth&nbsp;solving&nbsp;faster.</p>
+          <p>A <strong>Task Generator</strong> builds each proposal in simulation, with a goal checker and fixed seeds. No task is written&nbsp;by&nbsp;hand.</p>
+        </div>
       </div>
 
       <figure class="media media--tight">
-        <div class="is-placeholder">
-          <div class="ph-tag"><b>Task generation</b>16:9 · figure<br />figures/task_generation.png</div>
+        <div class="frame player player--loop" data-player data-silent>
+          <video muted loop playsinline preload="none" poster="assets/img/s01-play.jpg" aria-label="Task generation, animated">
+            <source src="assets/video/s01-play.mp4" type="video/mp4">
+          </video>
         </div>
         <figcaption>
-          <span><b>Task generation.</b> The proposer selects the next task from practice outcomes; the generator builds and validates it.</span>
+          <span><b>Task generation.</b> From practice priorities to a reviewed proposal to a&nbsp;frozen&nbsp;task.</span>
           <span class="tag">Fig. 1</span>
         </figcaption>
       </figure>
@@ -164,68 +164,61 @@
   <!-- ───────────────────────── 02 the player ───────────────────────── -->
   <section class="sec" id="player">
     <div class="wrap">
-      <div class="split">
-        <div>
+      <div class="sec__intro">
+        <div class="sec__head">
           <span class="idx">02</span>
-          <h2>Each run is an experiment</h2>
-          <div class="sec__body prose">
-            <p>A <strong>Player</strong> composes perception and control tools into an executable program, predicts what the run will do, then executes it and confronts the difference.</p>
-            <p>Failure is not a dead end but the richest signal in the loop: it is what the next attempt is built on, and what the coaches downstream are trained to read.</p>
-          </div>
+          <h2>The Player</h2>
+          <p class="lede">A Player learns each task through interaction, round&nbsp;by&nbsp;round.</p>
         </div>
-        <figure class="media">
-          <div class="frame">
-            <div class="is-placeholder">
-              <div class="ph-tag"><b>Player loop</b>16:9 · clip<br />assets/video/s02-player.mp4</div>
-            </div>
-          </div>
-          <figcaption>
-            <span><b>The learning loop.</b> Four frames of one placement run.</span>
-            <span class="tag">Fig. 2</span>
-          </figcaption>
-        </figure>
+
+        <div class="sec__body prose">
+          <p>Each round, the <strong>Player</strong> writes a robot program, runs it in simulation, and checks the result against what it expected. What it observes guides the&nbsp;next&nbsp;version.</p>
+          <p>When it succeeds, the Player tests its program on unseen seeds and reflects on how it learned. That record goes to&nbsp;the&nbsp;coaches.</p>
+        </div>
       </div>
+
+      <figure class="media media--tight">
+        <div class="frame player player--loop" data-player data-silent>
+          <video muted loop playsinline preload="none" poster="assets/img/s02-player.jpg" aria-label="The Player's learning loop, animated">
+            <source src="assets/video/s02-player.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption>
+          <span><b>The learning loop.</b> One round of a bowl-placement run: analyze, program, predict,&nbsp;execute,&nbsp;check.</span>
+          <span class="tag">Fig. 2</span>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
   <!-- ───────────────────────── 03 coach team ───────────────────────── -->
   <section class="sec band--dark" id="coach">
     <div class="wrap">
-      <div class="sec__head">
-        <span class="idx">03</span>
-        <h2>The coach team</h2>
-        <p class="lede">What a Player learns is captured as guidance, not as code.</p>
-      </div>
+      <div class="sec__intro">
+        <div class="sec__head">
+          <span class="idx">03</span>
+          <h2>The Coach Team</h2>
+          <p class="lede">What each Player learns is distilled into a shared Meta&nbsp;Library.</p>
+        </div>
 
-      <div class="sec__body prose">
-        <p><strong>Assistant Coaches</strong> read a learning trace — attempts, failures, repairs — and extract strategic and tactical guidance. Each piece is validated in independent learning trials before it is worth anything.</p>
-        <p>A <strong>Global Coach</strong> then consolidates the accepted guidance across many Players into a single <strong>Meta Library</strong>: transferable principles about how to learn, free of the particular task that produced them.</p>
+        <div class="sec__body prose">
+          <p><strong>Assistant Coaches</strong> read learning records and write guidance: a strategic roadmap, and tactics for resolving specific uncertainties. The solutions themselves are&nbsp;left&nbsp;out.</p>
+          <p>A <strong>Verifier</strong> gives the guidance to a fresh Player under the same budget. It is accepted only if the Player learns faster and still succeeds on unseen seeds; otherwise it is sent back&nbsp;for&nbsp;revision.</p>
+          <p>A <strong>Global Coach</strong> merges accepted guidance from many tasks into a single <strong>Meta Library</strong> that later Players&nbsp;build&nbsp;on.</p>
+        </div>
       </div>
 
       <figure class="media media--tight">
-        <div class="is-placeholder">
-          <div class="ph-tag"><b>Coach team</b>16:9 · figure<br />figures/AC_Coach.png</div>
+        <div class="frame player player--loop" data-player data-silent>
+          <video muted loop playsinline preload="none" poster="assets/img/s03-coach.jpg" aria-label="The Coach Team, animated">
+            <source src="assets/video/s03-coach.mp4" type="video/mp4">
+          </video>
         </div>
         <figcaption>
-          <span><b>The coach team.</b> Assistant Coaches derive guidance; the Global Coach consolidates it into the Meta Library.</span>
+          <span><b>The Coach Team.</b> Guidance is written, verified, and consolidated into the&nbsp;Meta&nbsp;Library.</span>
           <span class="tag">Fig. 3</span>
         </figcaption>
       </figure>
-
-      <div class="gallery">
-        <figure class="tile">
-          <div class="frame"><div class="is-placeholder is-placeholder--4-3"><div class="ph-tag"><b>Strategic</b>4:3</div></div></div>
-          <figcaption class="tile__cap"><span>Planning before acting</span><em>Coach 01</em></figcaption>
-        </figure>
-        <figure class="tile">
-          <div class="frame"><div class="is-placeholder is-placeholder--4-3"><div class="ph-tag"><b>Tactical</b>4:3</div></div></div>
-          <figcaption class="tile__cap"><span>Recovering from a failed grasp</span><em>Coach 02</em></figcaption>
-        </figure>
-        <figure class="tile">
-          <div class="frame"><div class="is-placeholder is-placeholder--4-3"><div class="ph-tag"><b>Consolidation</b>4:3</div></div></div>
-          <figcaption class="tile__cap"><span>Merging guidance across Players</span><em>Coach 03</em></figcaption>
-        </figure>
-      </div>
     </div>
   </section>
 

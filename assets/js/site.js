@@ -112,6 +112,7 @@
         entries.forEach(e => {
           const v = e.target;
           if (e.isIntersecting) {
+            if (v.dataset.held) return;   // the viewer paused it: leave it paused
             const p = v.play();
             if (p && p.catch) p.catch(() => {});
           } else {
@@ -149,16 +150,17 @@
     const video = player.querySelector("video");
     if (!video) return; // placeholder state: leave it alone
 
+    const silent = player.hasAttribute("data-silent");
     player.classList.add("is-paused");
     player.insertAdjacentHTML("beforeend",
-      '<button class="player__badge" type="button" aria-label="Play film">' + ICON.big + "</button>" +
+      '<button class="player__badge" type="button" aria-label="Play">' + ICON.big + "</button>" +
       '<div class="player__ui">' +
         '<button class="player__btn" type="button" data-act="play" aria-label="Play">' + ICON.play + "</button>" +
         '<div class="player__track" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">' +
           '<div class="player__fill"></div>' +
         "</div>" +
         '<span class="player__time">0:00 / 0:00</span>' +
-        '<button class="player__btn" type="button" data-act="mute" aria-label="Mute">' + ICON.sound + "</button>" +
+        (silent ? "" : '<button class="player__btn" type="button" data-act="mute" aria-label="Mute">' + ICON.sound + "</button>") +
         '<button class="player__btn" type="button" data-act="full" aria-label="Fullscreen">' + ICON.full + "</button>" +
       "</div>"
     );
@@ -181,9 +183,11 @@
 
     const togglePlay = () => {
       if (video.paused) {
+        delete video.dataset.held;
         const p = video.play();
         if (p && p.catch) p.catch(() => {});
       } else {
+        video.dataset.held = "1";
         video.pause();
       }
     };
@@ -205,7 +209,7 @@
     video.addEventListener("loadedmetadata", paint);
     video.addEventListener("ended", () => { player.classList.add("is-paused"); });
 
-    muteBtn.addEventListener("click", () => {
+    if (muteBtn) muteBtn.addEventListener("click", () => {
       video.muted = !video.muted;
       muteBtn.innerHTML = video.muted ? ICON.mute : ICON.sound;
       muteBtn.setAttribute("aria-label", video.muted ? "Unmute" : "Mute");
