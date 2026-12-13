@@ -103,23 +103,96 @@ const demos=[
 ];
 
 const grid=root.querySelector('section'),box=root.querySelector('dialog'),slot=box.querySelector('div')
+const play=v=>v.play().catch(()=>{})
+let active=null
+function resumeGrid(){
+ if(!document.hidden&&!box.open)grid.querySelectorAll('video').forEach(play)
+}
 function openDemo(d,preview){
+ if(active||box.open)return
+ const home=preview.parentNode, next=preview.nextSibling
+ const hd=document.createElement('video')
+ const current=()=>active===hd&&box.open
+ active=hd
+ box.classList.toggle('portrait',d.portrait)
  box.querySelector('span').textContent=d.name+' · '+d.robot
- slot.innerHTML='<video autoplay muted controls playsinline src="assets/hardware/'+d.id+'.mp4"></video>'
+ grid.querySelectorAll('video').forEach(v=>{if(v!==preview)v.pause()})
+ preview.removeAttribute('aria-hidden')
+ preview.controls=true
+ hd.muted=true
+ hd.loop=true
+ hd.playsInline=true
+ hd.preload='auto'
+ hd.className='standby'
+ hd.setAttribute('aria-hidden','true')
+ slot.append(preview,hd)
  box.showModal()
- if(preview){
-  const full=slot.querySelector('video')
-  full.loop=true
-  full.onloadedmetadata=()=>{
-   if(!box.open||!full.isConnected)return
-   full.currentTime=preview.currentTime%full.duration
-   full.play().catch(()=>{})
+ play(preview)
+ let switched=false, failed=false, lastSeek=-Infinity
+ function sync(){
+  if(!current()||failed||switched||!hd.duration||hd.seeking||preview.seeking)return
+  const t=preview.currentTime%hd.duration
+  const delta=hd.currentTime-t
+  if(!preview.paused && delta>.08 && delta<1.6 && hd.paused)return
+  if(Math.abs(delta)>(preview.paused ? .045 : .22)){
+   if(performance.now()-lastSeek<800)return
+   lastSeek=performance.now()
+   hd.pause()
+   started=false
+   hd.currentTime=Math.min(hd.duration-.04,t+(preview.paused?0:.65))
+   return
+  }
+  if(hd.readyState<3||document.fullscreenElement||document.hidden)return
+  hd.playbackRate=preview.playbackRate
+  if(!preview.paused&&hd.paused){play(hd);return}
+  if(preview.paused)hd.pause()
+  if(!preview.paused&&!started)return
+  switched=true
+  preview.pause()
+  preview.controls=false
+  preview.setAttribute('aria-hidden','true')
+  preview.className='standby'
+  hd.removeAttribute('aria-hidden')
+  hd.controls=true
+  hd.className=''
+  clearInterval(timer)
+ }
+ let started=false
+ hd.onplaying=()=>{started=true;sync()}
+ hd.onloadedmetadata=hd.oncanplay=hd.onseeked=sync
+ const timer=setInterval(sync,60)
+ hd.onerror=()=>{
+  if(!current())return
+  failed=true
+  clearInterval(timer)
+  if(switched){
+   preview.className=''
+   preview.controls=true
+   preview.removeAttribute('aria-hidden')
+   hd.className='standby'
+   hd.controls=false
+   play(preview)
   }
  }
+ box.onclose=()=>{
+  clearInterval(timer)
+  if(switched&&!failed&&preview.duration)preview.currentTime=hd.currentTime%preview.duration
+  hd.pause()
+  hd.removeAttribute('src')
+  hd.load()
+  hd.remove()
+  preview.className=''
+  preview.controls=false
+  preview.playbackRate=1
+  preview.setAttribute('aria-hidden','true')
+  home.insertBefore(preview,next)
+  active=null
+  resumeGrid()
+ }
+ hd.src='assets/hardware/'+d.id+'.mp4'
 }
 box.querySelector('button').onclick=()=>box.close()
 box.onclick=e=>{if(e.target===box)box.close()}
-box.onclose=()=>{const v=slot.querySelector('video');if(v)v.pause();slot.replaceChildren()}
 function draw(){
  grid.replaceChildren()
 
@@ -144,7 +217,6 @@ function draw(){
  b.onclick=()=>openDemo(d,preview)
  }}
 
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)grid.querySelectorAll('video').forEach(v=>v.play().catch(()=>{}))})
+document.addEventListener('visibilitychange',resumeGrid)
 draw()
-
 })();

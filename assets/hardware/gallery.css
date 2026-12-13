@@ -35,3 +35,13 @@ button{align-self:start;min-width:0}
 
 @media(max-width:1100px){section{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}.caption{font-size:16px}.info{font-size:10px}}
 @media(max-width:540px){.caption{font-size:15px}.info{font-size:9px}}
+
+dialog{width:min(94vw,calc((96dvh - 64px)*16/9),1440px)}
+dialog.portrait{width:min(94vw,calc((96dvh - 64px)*9/16),900px)}
+dialog>div{position:relative;width:100%;aspect-ratio:16/9;background:#050505}
+dialog.portrait>div{aspect-ratio:9/16}
+dialog video{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
+dialog video.standby{opacity:0;pointer-events:none}
+dialog footer{height:56px;gap:8px}
+dialog footer span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+@media(max-height:550px){dialog.portrait footer{font-size:12px;padding:4px}}
