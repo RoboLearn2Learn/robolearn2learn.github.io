@@ -18,6 +18,7 @@
 <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="assets/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="assets/css/site.css" />
+<link rel="stylesheet" href="assets/css/simulation.css" />
 </head>
 <body>
 
@@ -228,27 +229,34 @@
       <div class="sec__head">
         <span class="idx">04</span>
         <h2>Simulation</h2>
-        <p class="lede">Guidance that is frozen at play time still makes a fresh agent a faster learner.</p>
+        <p class="lede">In two rounds, agents solve <strong>43 of 90</strong> unseen tasks with the frozen Meta Library, up from <strong>17</strong> without it. By round eight, they solve <strong>78 vs. 71</strong>.</p>
       </div>
 
-      <div class="sec__body prose">
-        <p>On 40 single-arm <strong>LIBERO</strong> tasks, the two-round solve rate rises from <strong>22.5%</strong> to <strong>57.5%</strong>. On 50 bimanual <strong>RoboTwin 2.0</strong> tasks, from <strong>16.0%</strong> to <strong>40.0%</strong> — at least a 2.5× gain on both, under matched learning budgets.</p>
-        <p>The advantage holds at the end of the budget as well: guided agents solve more tasks, not just sooner.</p>
-      </div>
-
-      <div class="duo media--tight">
-        <figure class="media">
-          <div class="is-placeholder is-placeholder--4-3">
-            <div class="ph-tag"><b>LIBERO</b>4:3 · figure<br />figures/libero.png</div>
+      <div class="sim-results media--tight" hidden>
+        <div class="sim-toolbar">
+          <div class="sim-switch" role="group" aria-label="Compare benchmarks by">
+            <button type="button" aria-pressed="true">Learning curves</button>
+            <button type="button" aria-pressed="false">Task outcomes</button>
           </div>
-          <figcaption><span><b>(a)</b> Cumulative solve fraction · <b>(b)</b> Rounds saved</span><span class="tag">Fig. 4</span></figcaption>
-        </figure>
-        <figure class="media">
-          <div class="is-placeholder is-placeholder--4-3">
-            <div class="ph-tag"><b>RoboTwin 2.0</b>4:3 · figure<br />figures/robotwin.png</div>
+          <div class="sim-tools">
+            <label for="sim-round">Round <span id="sim-number">2</span> / 8</label>
+            <input type="range" min="0" max="8" value="2" id="sim-round" />
+            <button type="button" id="sim-play">Play</button>
           </div>
-          <figcaption><span><b>Bimanual</b> results with and without meta guidance</span><span class="tag">Fig. 5</span></figcaption>
-        </figure>
+          <span class="sim-key">After 8 rounds · Select a segment or category</span>
+        </div>
+        <div class="sim-grid">
+          <figure id="sim-libero" aria-labelledby="libero-title">
+            <figcaption><h3 id="libero-title">LIBERO-40</h3><span class="tag">Fig. 4</span></figcaption>
+            <p>Single arm &middot; 40 tasks</p>
+          </figure>
+          <figure id="sim-robotwin" aria-labelledby="robotwin-title">
+            <figcaption><h3 id="robotwin-title">RoboTwin 2.0</h3><span class="tag">Fig. 5</span></figcaption>
+            <p>Bimanual &middot; 50 tasks</p>
+          </figure>
+        </div>
+        <p class="sim-note">Both groups use <strong>GPT-6 Astra</strong> with <strong>high reasoning effort</strong>, identical perception and control interfaces, and the same 15 development seeds. Each agent has up to 8 learning rounds per task. A task counts as solved when one program succeeds on all 15 seeds. Gains are in percentage points (pp).</p>
+        <p class="sim-note sim-key">One segment per task. For tasks both agents solved, longer segments indicate a larger difference in rounds.</p>
       </div>
 
       <figure class="media media--tight">
@@ -305,6 +313,7 @@
   </div>
 </footer>
 
+<script src="assets/js/simulation.js" defer></script>
 <script src="assets/js/site.js" defer></script>
 </body>
 </html>
