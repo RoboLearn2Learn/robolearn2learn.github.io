@@ -123,13 +123,12 @@ box.onclose=()=>{const v=slot.querySelector('video');if(v)v.pause();slot.replace
 function draw(){
  grid.replaceChildren()
 
- for(let i of [6,10,2,3,4,11,9,1,7,5,8,0]){
+ for(let i of [10,2,6,3,4,9,11,1,7,5,8,0]){
  let d=demos[i];
  let b=document.createElement('button')
  b.innerHTML='<span class="pic"><img alt="" src="assets/hardware/posters/'+d.id+'.jpg" style="object-position:50% '+([0,0,0,49,32,0,46,0,0,53,0,0][i]||50)+'%"><em class="play"></em></span><span class="caption">'+d.name+'<span class="info">'+d.robot+(d.src?' · '+d.retry+' retr'+(d.retry===1?'y':'ies'):'')+'</span></span>'
  let preview=null
- if(grid.childElementCount===0||grid.lastChild.childElementCount===4)grid.append(document.createElement('article'))
- grid.lastChild.append(b)
+ grid.append(b)
  b.className=d.portrait?'tall':'wide'
  if(d.src){
   preview=document.createElement('video')
