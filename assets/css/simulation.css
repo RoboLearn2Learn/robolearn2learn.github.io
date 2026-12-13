@@ -1,8 +1,8 @@
 .sim-results {
   font-variant-numeric: tabular-nums;
   color: var(--ink);
-  --base: #456eb2;
-  --meta: #087c67;
+  --base: var(--ink-2);
+  --meta: var(--ink);
   margin-top: 24px;
 }
 .sim-results button {
@@ -46,8 +46,8 @@
 .sim-plot .base polyline { stroke-dasharray: 6 4; }
 .sim-plot polyline { stroke: currentColor; stroke-width: 2.5; fill: none; }
 .sim-plot g { fill: currentColor; }
-.sim-plot .sim-cursor { fill: #e4f5ed; transition: transform .18s var(--ease); }
-.sim-cursor path { stroke: var(--ink-3); stroke-dasharray: 2 3; }
+.sim-plot .sim-cursor { fill: var(--gold, #bfa173); fill-opacity: .14; transition: transform .18s var(--ease); }
+.sim-cursor path { stroke: var(--gold, #bfa173); stroke-dasharray: 2 3; }
 .sim-plot .current { stroke: currentColor; stroke-width: 3; fill: var(--paper); }
 .sim-axis { text-align: center; }
 .sim-outcomes { margin-top: 18px; display: grid; grid-template-columns: 35% 1fr; align-items: center; gap: 3%; }
@@ -55,12 +55,14 @@
 .sim-wheel svg { width: 100%; display: block; fill: none; stroke-width: 27; cursor: pointer; }
 .sim-wheel div { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none; }
 .sim-wheel b { font-size: 26px; color: var(--ink); line-height: 1.1; font-weight: 560; letter-spacing: -.04em; }
-[data-group="0"] { --tone: #21967c; }
-[data-group="1"] { --tone: #eab94e; }
-[data-group="2"] { --tone: #de7564; }
-[data-group="3"] { --tone: #abb8c8; }
+[data-group="0"] { --tone: var(--ink); }
+[data-group="1"] { --tone: #a4a4a4; }
+[data-group="2"] { --tone: #606060; }
+[data-group="3"] { --tone: #d7d7d7; }
 .sim-wheel g { stroke: var(--tone); transition: opacity .2s; }
-.sim-wheel .muted { opacity: .72; }
+.sim-wheel .muted { opacity: .86; }
+.sim-wheel g:not(.muted) { stroke: var(--gold, #bfa173); }
+.sim-list [aria-pressed="true"]::before { background: var(--gold, #bfa173); }
 .sim-list button {
   display: grid; grid-template-columns: 8px 1fr 2ch 5.3ch; align-items: center; gap: 7px;
   width: 100%; padding: 6px; min-height: 40px; text-align: left; font-size: 12px; line-height: 1.35; border-radius: 6px;
