@@ -18,7 +18,7 @@
 <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="assets/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="assets/css/site.css" />
-<link rel="stylesheet" href="assets/css/simulation.css?v=2" />
+<link rel="stylesheet" href="assets/css/simulation.css?v=3" />
 </head>
 <body>
 
@@ -241,28 +241,39 @@
 
       <div class="sim-results media--tight" hidden>
         <div class="sim-toolbar">
-          <div class="sim-switch" role="group" aria-label="Compare benchmarks by">
-            <button type="button" aria-pressed="true">Learning curves</button>
-            <button type="button" aria-pressed="false">Task outcomes</button>
-          </div>
+          <h3>Learning curves</h3>
           <div class="sim-tools">
             <label for="sim-round">Round <span id="sim-number">2</span> / 8</label>
             <input type="range" min="0" max="8" value="2" id="sim-round" />
             <button type="button" id="sim-play">Play</button>
           </div>
-          <span class="sim-key">After 8 rounds · Select a segment or category</span>
         </div>
         <div class="sim-grid">
           <figure id="sim-libero" aria-labelledby="libero-title">
-            <figcaption><h3 id="libero-title">LIBERO-40</h3><span class="tag">Fig. 4</span></figcaption>
+            <figcaption><h4 id="libero-title">LIBERO-40</h4><span class="tag">Fig. 4</span></figcaption>
             <p>Single arm &middot; 40 tasks</p>
           </figure>
           <figure id="sim-robotwin" aria-labelledby="robotwin-title">
-            <figcaption><h3 id="robotwin-title">RoboTwin 2.0</h3><span class="tag">Fig. 5</span></figcaption>
+            <figcaption><h4 id="robotwin-title">RoboTwin 2.0</h4><span class="tag">Fig. 5</span></figcaption>
             <p>Bimanual &middot; 50 tasks</p>
           </figure>
         </div>
         <p class="sim-note">Both groups use <strong>GPT-6 Astra</strong> with <strong>high reasoning effort</strong>, identical perception and control interfaces, and the same 15 development seeds. Each agent has up to 8 learning rounds per task. A task counts as solved when one program succeeds on all 15 seeds. Gains are in percentage points (pp).</p>
+
+        <div class="sim-toolbar">
+          <h3>Task outcomes</h3>
+          <span class="sim-key">After 8 rounds · Select a segment or category</span>
+        </div>
+        <div class="sim-grid">
+          <figure id="sim-libero-outcomes" aria-labelledby="libero-outcomes-title">
+            <figcaption><h4 id="libero-outcomes-title">LIBERO-40</h4><span class="tag">Fig. 4</span></figcaption>
+            <p>Single arm &middot; 40 tasks</p>
+          </figure>
+          <figure id="sim-robotwin-outcomes" aria-labelledby="robotwin-outcomes-title">
+            <figcaption><h4 id="robotwin-outcomes-title">RoboTwin 2.0</h4><span class="tag">Fig. 5</span></figcaption>
+            <p>Bimanual &middot; 50 tasks</p>
+          </figure>
+        </div>
         <p class="sim-note sim-key">One segment per task. For tasks both agents solved, longer segments indicate a larger difference in rounds.</p>
       </div>
 
@@ -322,7 +333,7 @@
   </div>
 </footer>
 
-<script src="assets/js/simulation.js" defer></script>
+<script src="assets/js/simulation.js?v=3" defer></script>
 <script src="assets/js/site.js" defer></script>
 </body>
 </html>

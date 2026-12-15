@@ -34,6 +34,7 @@
 
   function mount({ id, total, guided, baseline, saved, extra, same }) {
     const fig = document.getElementById(id);
+    const outcomes = document.getElementById(id + "-outcomes");
     const pct = n => (100 * n / total).toFixed(1);
     const y = n => 188 - 172 * n / total;
     const both = saved.length + same + extra.length;
@@ -86,7 +87,8 @@
         ${ticks.map(i => `<text x="${x(i)}" y="216" text-anchor="middle">${i}</text>`).join("")}
       </svg>
       <div class="sim-axis">Learning round</div>
-
+    `);
+    outcomes.insertAdjacentHTML("beforeend", `
       <div class="sim-outcomes">
         <div class="sim-wheel">
           <svg viewBox="0 0 160 160" aria-hidden="true">${arcs.join("")}</svg>
@@ -99,15 +101,15 @@
       <div class="sim-detail" aria-live="polite"></div>
     `);
 
-    const buttons = fig.querySelectorAll("button");
+    const buttons = outcomes.querySelectorAll("button");
     function select(g) {
       buttons.forEach((button, i) => button.setAttribute("aria-pressed", i === g));
-      fig.querySelectorAll(".sim-wheel g").forEach((arc, i) => arc.classList.toggle("muted", i !== g));
+      outcomes.querySelectorAll(".sim-wheel g").forEach((arc, i) => arc.classList.toggle("muted", i !== g));
       const [, , summary, breakdown] = groups[g];
-      fig.querySelector(".sim-detail").innerHTML = summary + (breakdown ? `<small>${g === 0 ? "Tasks × rounds saved" : "Tasks × extra rounds"}<br>${breakdown}</small>` : "");
+      outcomes.querySelector(".sim-detail").innerHTML = summary + (breakdown ? `<small>${g === 0 ? "Tasks × rounds saved" : "Tasks × extra rounds"}<br>${breakdown}</small>` : "");
     }
     buttons.forEach((button, g) => button.onclick = () => select(g));
-    const wheel = fig.querySelector(".sim-wheel");
+    const wheel = outcomes.querySelector(".sim-wheel");
     const center = wheel.querySelector("div");
     const reset = () => { center.innerHTML = `<b>${total}</b> tasks`; };
     wheel.onpointerover = e => {
@@ -117,7 +119,7 @@
         : `<b>${Math.abs(delta)}</b>${delta > 0 ? "saved" : "extra"}`;
     };
     wheel.onpointerleave = reset;
-    fig.querySelector(".sim-wheel svg").onclick = e => {
+    outcomes.querySelector(".sim-wheel svg").onclick = e => {
       const arc = e.target.closest("g");
       if (arc) select(+arc.dataset.group);
     };
@@ -164,14 +166,6 @@
     }, 1100);
   };
   document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
-  const views = root.querySelectorAll(".sim-switch button");
-  views.forEach((button, i) => {
-    button.onclick = () => {
-      stop();
-      root.classList.toggle("by-task", i === 1);
-      views.forEach(item => item.setAttribute("aria-pressed", item === button));
-    };
-  });
   show(2);
   root.hidden = false;
 })();
