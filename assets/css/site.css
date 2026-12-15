@@ -532,7 +532,7 @@ h1 sup {
 
 .authors {
   margin: 26px auto 0;
-  max-width: 660px;
+  max-width: 780px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -567,6 +567,14 @@ h1 sup {
   color: var(--ink-3);
   line-height: 2;
 }
+.affil {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 18px;
+}
+.affil span { white-space: nowrap; }
+.affil--notes { margin-top: 2px; }
 .affil b { color: var(--ink-2); font-weight: 500; }
 
 .actions {
