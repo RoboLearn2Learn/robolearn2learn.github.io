@@ -104,7 +104,6 @@
     const buttons = outcomes.querySelectorAll("button");
     function select(g) {
       buttons.forEach((button, i) => button.setAttribute("aria-pressed", i === g));
-      outcomes.querySelectorAll(".sim-wheel g").forEach((arc, i) => arc.classList.toggle("muted", i !== g));
       const [, , summary, breakdown] = groups[g];
       outcomes.querySelector(".sim-detail").innerHTML = summary + (breakdown ? `<small>${g === 0 ? "Tasks × rounds saved" : "Tasks × extra rounds"}<br>${breakdown}</small>` : "");
     }

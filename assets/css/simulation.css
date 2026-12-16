@@ -55,14 +55,11 @@
 .sim-wheel svg { width: 100%; display: block; fill: none; stroke-width: 27; cursor: pointer; }
 .sim-wheel div { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none; }
 .sim-wheel b { font-size: 26px; color: var(--ink); line-height: 1.1; font-weight: 560; letter-spacing: -.04em; }
-[data-group="0"] { --tone: var(--ink); }
+[data-group="0"] { --tone: var(--gold, #bfa173); }
 [data-group="1"] { --tone: #a4a4a4; }
 [data-group="2"] { --tone: #606060; }
 [data-group="3"] { --tone: #d7d7d7; }
-.sim-wheel g { stroke: var(--tone); transition: opacity .2s; }
-.sim-wheel .muted { opacity: .86; }
-.sim-wheel g:not(.muted) { stroke: var(--gold, #bfa173); }
-.sim-list [aria-pressed="true"]::before { background: var(--gold, #bfa173); }
+.sim-wheel g { stroke: var(--tone); }
 .sim-list button {
   display: grid; grid-template-columns: 8px 1fr 2ch 5.3ch; align-items: center; gap: 7px;
   width: 100%; padding: 6px; min-height: 40px; text-align: left; font-size: 12px; line-height: 1.35; border-radius: 6px;
