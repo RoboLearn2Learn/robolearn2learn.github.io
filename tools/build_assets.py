@@ -55,7 +55,7 @@ SPECS: list[dict] = [
         "src": Path("E:/l2_film/film_master_v2.mp4"),
         "kind": "video",
         "w": 1920,
-        "crf": 23,
+        "crf": 26,
         "note": "main film; the master has sound, the web copy is silent",
     },
     {
