@@ -133,7 +133,7 @@ nav{width:100%;max-width:346px;justify-self:center;text-align:center;container-t
  range.oninput=()=>{v.currentTime=+range.value;sync()}
  q('.full').onclick=()=>{if(v.requestFullscreen)v.requestFullscreen();else v.webkitEnterFullscreen?.()}
  v.onfullscreenchange=()=>{v.controls=!!document.fullscreenElement}
- v.muted=true;v.poster=new URL('../img/s04-sim.jpg?v=2',base);v.src=new URL('../video/s04-sim.mp4?v=3',base)
+ v.muted=true;v.poster=new URL('../img/s04-sim.jpg?v=2',base);v.src=new URL('../video/s04-sim.mp4?v=4',base)
  const resume=()=>{if(document.hidden||!visible){if(!document.fullscreenElement)v.pause()}else if(wanted)start()}
  this.io=new IntersectionObserver(([e])=>{visible=e.isIntersecting;resume()},{threshold:0})
  this.resume=resume;this.video=v;update()
