@@ -64,7 +64,11 @@ nav{width:100%;max-width:346px;justify-self:center;text-align:center;container-t
 .hint{font:400 13px Inter,"Segoe UI",sans-serif;margin:11px 0 0}
 .note{margin:24px 0 0;font-size:13px;color:var(--muted);line-height:1.6}
 @media(max-width:1030px){.layout{grid-template-columns:minmax(0,1fr) 300px;gap:18px}}
-@media(max-width:840px){.layout{grid-template-columns:1fr;gap:12px}nav{max-width:324px}.note{text-align:center;margin-top:20px}video{border-radius:12px}}
+.layout.wide{grid-template-columns:1fr}
+.layout.wide nav{display:none}
+.bar .expand[aria-pressed=true]{background:#f2ebdf;color:#78562c}
+@media(max-width:1000px){.bar .expand{display:none}.layout.wide nav{display:block}}
+@media(max-width:1000px){.layout{grid-template-columns:1fr;gap:12px}nav{max-width:324px}.note{text-align:center;margin-top:20px}video{border-radius:12px}}
 @media(max-width:520px){.bar{gap:4px;margin-top:6px}.bar button{width:27px}.bar .play{width:32px;height:32px}time{font-size:10px}.track{margin:0 3px}.hint{margin-top:2px}.layout{gap:6px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
 @container(max-width:310px){.node span{font-size:11px}.e span{left:42px}.w span{right:42px}}
@@ -76,7 +80,7 @@ nav{width:100%;max-width:346px;justify-self:center;text-align:center;container-t
  <button class="prev" aria-label="Previous task">${svg('M5 5v14M19 5 9 12l10 7Z')}</button>
  <button class="next" aria-label="Next task">${svg('M19 5v14M5 5l10 7-10 7Z')}</button>
  <div class="track"><div>${chapters.slice(1).map(([t])=>`<i style="left:${t/247*100}%"></i>`).join('')}<b></b></div><input type="range" aria-label="Seek video" min="0" max="247" step=".1" value="0"></div>
- <time></time><button class="full" aria-label="Fullscreen">${svg('M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5')}</button>
+ <time></time><button class="expand" aria-label="Wide view" title="Wide view" aria-pressed="false">${svg('M2 5h20v14H2Z')}</button><button class="full" aria-label="Fullscreen">${svg('M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5')}</button>
  </div></div>
  <nav aria-label="Jump to a task"><div class="dial">
  <svg class="face" aria-hidden="true" viewBox="0 0 332 332" fill="none">
@@ -131,6 +135,14 @@ nav{width:100%;max-width:346px;justify-self:center;text-align:center;container-t
  v.onplay=v.onpause=update;v.onseeked=v.ontimeupdate=sync
  play.onclick=toggle;v.onclick=()=>{if(!v.controls)toggle()};q('.prev').onclick=()=>jump(current-1);q('.next').onclick=()=>jump(current+1)
  range.oninput=()=>{v.currentTime=+range.value;sync()}
+ const expand=q('.expand')
+ expand.onclick=()=>{
+  const wide=q('.layout').classList.toggle('wide')
+  expand.setAttribute('aria-pressed',String(wide))
+  expand.title=wide?'Show task dial':'Wide view'
+  expand.innerHTML=svg(wide?'M2 5h20v14H2ZM15 5v14':'M2 5h20v14H2Z')
+  v.scrollIntoView({block:'center',behavior:reduce.matches?'instant':'smooth'})
+ }
  q('.full').onclick=()=>{if(v.requestFullscreen)v.requestFullscreen();else v.webkitEnterFullscreen?.()}
  v.onfullscreenchange=()=>{v.controls=!!document.fullscreenElement}
  v.muted=true;v.poster=new URL('../img/s04-sim.jpg?v=2',base);v.src=new URL('../video/s04-sim.mp4?v=3',base)
