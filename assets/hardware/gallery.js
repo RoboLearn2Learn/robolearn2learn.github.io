@@ -104,9 +104,31 @@ const demos=[
 
 const grid=root.querySelector('section'),box=root.querySelector('dialog'),slot=box.querySelector('div')
 const play=v=>v.play().catch(()=>{})
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches
 let active=null
+// Same rule as the rest of the page (site.js): a loop is fetched only when its
+// tile nears the screen, plays while the tile is in view and pauses when it is not.
+const seen=new WeakSet()
+const start=v=>{
+ if(!v.getAttribute('src'))v.src=v.dataset.src
+ const badge=v.parentNode.querySelector('em')
+ v.play().catch(()=>badge&&badge.classList.add('blocked'))
+}
+const watch='IntersectionObserver' in window&&!calm?new IntersectionObserver(es=>es.forEach(e=>{
+ const v=e.target.video
+ if(e.isIntersecting){seen.add(v);if(!box.open&&!document.hidden)start(v)}
+ else{seen.delete(v);if(v!==active&&v.parentNode!==slot)v.pause()}
+}),{threshold:.05}):null
+// fetch a loop a little before its tile arrives, so it starts on a ready frame
+const warm=watch?new IntersectionObserver((es,o)=>es.forEach(e=>{
+ if(!e.isIntersecting)return
+ const v=e.target.video
+ if(!v.getAttribute('src')){v.preload='auto';v.src=v.dataset.src}
+ o.unobserve(e.target)
+}),{rootMargin:'60% 0px'}):null
 function resumeGrid(){
- if(!document.hidden&&!box.open)grid.querySelectorAll('video').forEach(play)
+ if(document.hidden){grid.querySelectorAll('video').forEach(v=>v.pause());return}
+ if(!box.open)grid.querySelectorAll('video').forEach(v=>{if(seen.has(v))start(v)})
 }
 function openDemo(d,preview){
  if(active||box.open)return
@@ -117,6 +139,7 @@ function openDemo(d,preview){
  box.classList.toggle('portrait',d.portrait)
  box.querySelector('span').textContent=d.name+' · '+d.robot
  grid.querySelectorAll('video').forEach(v=>{if(v!==preview)v.pause()})
+ if(!preview.getAttribute('src'))preview.src=preview.dataset.src
  preview.removeAttribute('aria-hidden')
  preview.controls=true
  hd.muted=true
@@ -199,20 +222,22 @@ function draw(){
  for(let i of [10,2,6,3,4,9,11,1,7,5,8,0]){
  let d=demos[i];
  let b=document.createElement('button')
- b.innerHTML='<span class="pic"><img alt="" src="assets/hardware/posters/'+d.id+'.jpg" style="object-position:50% '+([0,0,0,49,32,0,46,0,0,53,0,0][i]||50)+'%"><em class="play"></em></span><span class="caption">'+d.name+'<span class="info">'+d.robot+(d.src?' · '+d.retry+' retr'+(d.retry===1?'y':'ies'):'')+'</span></span>'
+ b.innerHTML='<span class="pic"><img alt="" loading="lazy" decoding="async" src="assets/hardware/posters/'+d.id+'.jpg" style="object-position:50% '+([0,0,0,49,32,0,46,0,0,53,0,0][i]||50)+'%"><em class="play"></em></span><span class="caption">'+d.name+'<span class="info">'+d.robot+(d.src?' · '+d.retry+' retr'+(d.retry===1?'y':'ies'):'')+'</span></span>'
  let preview=null
  grid.append(b)
  b.className=d.portrait?'tall':'wide'
  if(d.src){
   preview=document.createElement('video')
-  preview.muted=true;preview.defaultMuted=true;preview.autoplay=true;preview.loop=true;preview.playsInline=true
+  preview.muted=true;preview.defaultMuted=true;preview.loop=true;preview.playsInline=true;preview.preload='none'
   preview.setAttribute('aria-hidden','true')
   preview.poster='assets/hardware/posters/'+d.id+'.jpg'
-  preview.src='assets/hardware/loops/'+d.id+'.mp4'
+  preview.dataset.src='assets/hardware/loops/'+d.id+'.mp4'
   const badge=b.querySelector('em')
   badge.before(preview)
   preview.onplaying=()=>badge.classList.remove('blocked')
-  preview.play().catch(()=>badge.classList.add('blocked'))
+  b.video=preview
+  if(watch){watch.observe(b);warm.observe(b)}
+  else badge.classList.add('blocked')   // no autoplay: show the play mark
  }
  b.onclick=()=>openDemo(d,preview)
  }}

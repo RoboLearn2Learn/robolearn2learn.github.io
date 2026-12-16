@@ -1,7 +1,9 @@
 /* L² project page — 4 behaviours, no dependencies.
-   1. nav reveal + gold progress line + current-section mark
+   1. nav reveal (hidden during the opening film) + gold progress line + current-section mark
    2. section reveal on first entry
-   3. ambient clips play only while on screen
+   3. one playback rule for every video below the hero: muted, starts when it
+      scrolls into view, pauses when it leaves, stays paused once the viewer
+      pauses it (the hardware gallery applies the same rule in gallery.js)
    4. custom minimal player for any .player that contains a <video>
    Everything degrades to a readable static page without JS. */
 (() => {
@@ -66,7 +68,8 @@
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => {
         if (!e.isIntersecting) return;
-        links.forEach(a => a.classList.toggle("is-current", a.hash === "#" + e.target.id));
+        const id = e.target.dataset.nav || e.target.id;   // method sections mark "Method"
+        links.forEach(a => a.classList.toggle("is-current", a.hash === "#" + id));
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
     document.querySelectorAll("main section[id]").forEach(s => io.observe(s));
@@ -75,7 +78,8 @@
   /* ── reveal ──────────────────────────────────────────────────── */
   if (!reduced && "IntersectionObserver" in window) {
     const targets = document.querySelectorAll(
-      ".sec__head, .sec__body, .abstract .prose, .stats, .media, .split > *, .tile, .cite__card"
+      ".sec__head, .sec__body, .abstract .prose, .stats, .media, .split > *, .tile, .cite__card, " +
+      ".idea__claim, .idea__sub, .film .player, .how .wrap > *"
     );
     const ro = new IntersectionObserver((entries, obs) => {
       entries.forEach(e => {
@@ -100,31 +104,54 @@
     const ready = () => hero.classList.add("is-ready");
     if (heroVideo.readyState >= 2) ready();
     else heroVideo.addEventListener("canplay", ready, { once: true });
-    const p = heroVideo.play();
-    if (p && p.catch) p.catch(() => {}); // autoplay may be refused; poster stays
+    const go = () => { const p = heroVideo.play(); if (p && p.catch) p.catch(() => {}); }; // may be refused; poster stays
+    go();
+    // the opening film rests while it is off screen, like every other clip
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) go(); else heroVideo.pause(); });
+      }, { threshold: 0.02 }).observe(hero);
+    }
   }
 
-  /* ── ambient clips ───────────────────────────────────────────── */
-  if ("IntersectionObserver" in window) {
-    const clips = document.querySelectorAll(".tile video, .gallery video, .media video");
-    if (clips.length) {
+  /* ── playback ────────────────────────────────────────────────── */
+  /* Every video below the hero follows one rule. Nothing is fetched until a
+     clip is within a viewport of the screen; it plays while at least 40% of
+     it is visible and pauses when it is not. data-held (set by the player
+     below when the viewer pauses, and when a one-shot film ends) keeps it
+     from starting again on its own. With reduced motion nothing autoplays. */
+  const clips = Array.from(document.querySelectorAll("main video")).filter(v => v !== heroVideo);
+  clips.forEach(v => {
+    v.muted = true;
+    v.setAttribute("playsinline", "");
+    v.loop = !v.closest("[data-once]");
+  });
+  if (clips.length && "IntersectionObserver" in window) {
+    const warm = new IntersectionObserver((entries, obs) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.preload = "auto";
+        obs.unobserve(e.target);
+      });
+    }, { rootMargin: "100% 0px" });
+    clips.forEach(v => warm.observe(v));
+
+    if (!reduced) {
       const vo = new IntersectionObserver(entries => {
         entries.forEach(e => {
           const v = e.target;
           if (e.isIntersecting) {
-            if (v.dataset.held) return;   // the viewer paused it: leave it paused
+            if (v.dataset.held) return;
             const p = v.play();
             if (p && p.catch) p.catch(() => {});
           } else {
             v.pause();
           }
         });
-      }, { threshold: 0.25 });
-      clips.forEach(v => {
-        v.muted = true;
-        v.loop = true;
-        v.setAttribute("playsinline", "");
-        vo.observe(v);
+      }, { threshold: 0.4 });
+      clips.forEach(v => vo.observe(v));
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) clips.forEach(v => v.pause());
       });
     }
   }
@@ -207,7 +234,10 @@
     video.addEventListener("pause", sync);
     video.addEventListener("timeupdate", paint);
     video.addEventListener("loadedmetadata", paint);
-    video.addEventListener("ended", () => { player.classList.add("is-paused"); });
+    video.addEventListener("ended", () => {
+      video.dataset.held = "1";            // a film that ran to its end waits for the viewer
+      player.classList.add("is-paused");
+    });
 
     if (muteBtn) muteBtn.addEventListener("click", () => {
       video.muted = !video.muted;

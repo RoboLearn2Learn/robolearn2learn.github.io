@@ -4,36 +4,43 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>L² — Let Agentic Robots Learn to Learn</title>
-<meta name="description" content="L² distils the process of learning itself into a transferable Meta Library, so a fresh agent can teach itself unfamiliar manipulation tasks. Learning to learn as a form of generalization in agentic robotics." />
+<meta name="description" content="L² lets agentic robots learn how to learn in simulation and how to act in the real world. A Meta Library of strategic and tactical guidance, acquired entirely in simulated play, guides fresh agents through unseen tasks on real single-arm and bimanual robots." />
 <meta name="theme-color" content="#050506" />
 
 <meta property="og:type" content="website" />
 <meta property="og:title" content="L² — Let Agentic Robots Learn to Learn" />
-<meta property="og:description" content="A more generalizable robot is not one that has learned more, but one that has learned how to learn." />
+<meta property="og:description" content="Learn how to learn in simulation. Learn how to act in the real world." />
+<meta property="og:image" content="https://robolearn2learn.github.io/assets/img/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 <meta property="og:url" content="https://robolearn2learn.github.io/" />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://robolearn2learn.github.io/assets/img/og.jpg" />
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23050506'/%3E%3Ctext x='19' y='28' font-family='Helvetica,Arial,sans-serif' font-size='18' font-weight='600' fill='%23f4f3f0' text-anchor='middle'%3EL%3Ctspan baseline-shift='super' font-size='11' fill='%23bfa173'%3E2%3C/tspan%3E%3C/text%3E%3C/svg%3E" />
 
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" href="assets/img/hero-poster.jpg" as="image" fetchpriority="high" />
 <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="assets/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="assets/css/site.css" />
-<link rel="stylesheet" href="assets/css/simulation.css?v=4" />
+<link rel="stylesheet" href="assets/css/site.css?v=4" />
+<link rel="stylesheet" href="assets/css/simulation.css?v=5" />
 </head>
 <body>
 
 <a class="sr-only" href="#overview">Skip to content</a>
 
 <!-- ───────────────────────────── nav ───────────────────────────── -->
+<!-- Hidden while the opening film holds the frame; slides in once the page has
+     scrolled past it (site.js adds .is-visible). -->
 <header class="nav" id="nav">
   <a class="nav__brand" href="#top">L<sup>2</sup></a>
   <ul class="nav__links" id="nav-links">
     <li><a href="#overview">Overview</a></li>
-    <li><a href="#play">Play</a></li>
-    <li><a href="#player">Player</a></li>
-    <li><a href="#coach">Coach</a></li>
-    <li><a href="#sim">Simulation</a></li>
     <li><a href="#real">Real World</a></li>
+    <li><a href="#sim">Simulation</a></li>
+    <li><a href="#how">Method</a></li>
+    <li><a href="#abstract">Abstract</a></li>
     <li><a href="#cite">Cite</a></li>
   </ul>
   <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">Sections</button>
@@ -47,7 +54,8 @@
        (0 → 1) as you scroll; --p drives both the radial mask (.hero__veil)
        and the title layer (.hero__title), so stage one is the film and
        stage two is the lit title page. Keep autoplay/muted/loop/playsinline
-       or mobile browsers refuse to play it inline. -->
+       or mobile browsers refuse to play it inline. The poster is frame 0 of
+       the film and is preloaded in <head>, so the first paint is the picture. -->
   <section class="hero band--dark" id="hero">
     <div class="hero__pin">
       <video class="hero__media" autoplay muted loop playsinline preload="auto"
@@ -67,6 +75,7 @@
         <i></i>
         Scroll
       </a>
+      <span class="hero__load" aria-hidden="true"></span>
     </div>
   </section>
 
@@ -109,26 +118,30 @@
     </div>
   </section>
 
-  <!-- ─────────────────────────── abstract ─────────────────────────── -->
-  <section class="abstract band wrap">
-    <div class="prose">
-      <h2>Abstract</h2>
-      <p>The open-ended nature of the physical world makes it impractical for robots to master in advance every skill they may need. Robotic generalization need not rely solely on pre-acquired capabilities, but can also arise from the ability to acquire new ones on demand. Agentic robotics offers a path toward this vision by treating the physical world not merely as a place to deploy intelligence, but as a source of experience through which it can evolve. Our key insight is that <strong>learning to learn is itself a form of generalization</strong>: even when specific solutions are context-dependent, the principles for discovering them can transfer across tasks. Here, we introduce L<sup>2</sup>, a framework for learning to learn in agentic robotics. Through autonomous play in simulation, agents explore diverse manipulation tasks. Rather than retaining task-specific solutions, L<sup>2</sup> distills their learning experiences into a Meta Library of transferable strategic and tactical guidance. At test time, fresh agents draw on this frozen library to guide exploration, interpret feedback, and refine their behavior, discovering solutions through interaction with unfamiliar environments. With the Meta Library acquired entirely in simulation, L<sup>2</sup> improves two-round solve rates from 22.5% to 57.5% on LIBERO and from 16.0% to 40.0% on RoboTwin&nbsp;2.0. The same library transfers directly to real single-arm and bimanual robots, enabling agents to rapidly adapt to 13 unseen tasks with an average of 1.2 retries to first success.</p>
-    </div>
+  <!-- ─────────────────────────── the idea ─────────────────────────── -->
+  <!-- The whole claim in two lines and three numbers. Each number carries its
+       baseline; sources: paper Sec. V (simulation) and Table II (real world). -->
+  <section class="idea wrap" id="idea" data-nav="overview">
+    <h2 class="idea__claim">
+      <span>Learn <em>how to learn</em> <b>in simulation.</b></span>
+      <span>Learn <em>how to act</em> <b>in the real world.</b></span>
+    </h2>
+    <p class="idea__sub">How to act stays tied to the task it came from. How to learn transfers: across tasks, across robots, and from simulation to&nbsp;reality.</p>
 
-    <div class="stats">
-      <div class="stat"><b>2.5×</b><span>Two-round solve rate</span></div>
-      <div class="stat"><b>13 / 13</b><span>Unseen real-world tasks solved</span></div>
-      <div class="stat"><b>1.2</b><span>Retries per task on hardware</span></div>
+    <div class="stats stats--lead">
+      <div class="stat"><b>2.5×</b><span>Tasks learned within two rounds</span><small>43 vs 17 of 90 unseen simulation tasks</small></div>
+      <div class="stat"><b>13 / 13</b><span>Unseen real-world tasks solved</span><small>10 / 13 without the library</small></div>
+      <div class="stat"><b>1.2</b><span>Retries per real-world task</span><small>3.2 without, on the tasks it solved</small></div>
     </div>
   </section>
 
   <!-- ─────────────────────────── main film ─────────────────────────── -->
-  <section class="film band sec" id="film">
+  <section class="film band sec" id="film" data-nav="overview">
     <div class="wrap">
-      <!-- controls are injected by site.js -->
-      <div class="player" data-player>
-        <video preload="metadata" playsinline poster="assets/img/film-poster.jpg">
+      <!-- controls are injected by site.js; the film has no sound track, starts
+           when it scrolls into view and stops at its end (data-once) -->
+      <div class="player" data-player data-silent data-once>
+        <video muted playsinline preload="none" poster="assets/img/film-poster.jpg" aria-label="L² film">
           <source src="assets/video/film-main.mp4" type="video/mp4">
         </video>
       </div>
@@ -139,104 +152,59 @@
     </div>
   </section>
 
-  <!-- ───────────────────────── 01 autonomous play ───────────────────────── -->
-  <section class="sec band--dark" id="play">
+  <!-- ───────────────────── results 01 · real world ───────────────────── -->
+  <section class="sec band--dark" id="real">
     <div class="wrap">
-      <div class="sec__intro">
-        <div class="sec__head">
-          <span class="idx">01</span>
-          <h2>Autonomous Play</h2>
-          <p class="lede">No target task is given in advance. The system chooses what to&nbsp;practice&nbsp;itself.</p>
-        </div>
-
-        <div class="sec__body prose">
-          <p>A <strong>Task Proposer</strong> picks what to practice next, favoring uncovered task families, tasks that still fail, and solved tasks worth&nbsp;solving&nbsp;faster.</p>
-          <p>A <strong>Task Generator</strong> builds each proposal in simulation, with a goal checker and fixed seeds. No task is written&nbsp;by&nbsp;hand.</p>
-        </div>
+      <div class="sec__head sec__head--wide">
+        <span class="idx">Results · 01</span>
+        <h2>A library from simulation. Thirteen real&nbsp;tasks, all&nbsp;solved.</h2>
+        <p class="lede">The Meta Library is frozen after simulated play. With it, a fresh agent learns each unseen task on a real robot through direct interaction: <strong>13 of 13 solved</strong>, with <strong>1.2&nbsp;retries on average</strong>. Without it, the same agent solves&nbsp;10.</p>
       </div>
 
       <figure class="media media--tight">
-        <div class="frame player player--loop" data-player data-silent>
-          <video muted loop playsinline preload="none" poster="assets/img/s01-play.jpg" aria-label="Task generation, animated">
-            <source src="assets/video/s01-play.mp4" type="video/mp4">
-          </video>
+        <div class="rt" role="group" aria-label="Retries to first success, per task">
+          <div class="rt__group">
+            <div class="rt__head"><span><b>Franka</b>Single arm</span><span>Without</span><span>With Meta</span></div>
+            <ul>
+              <li><span class="rt__name">Light Bulb Screwing</span><span class="rt__val" aria-label="without the library: 2 retries"><i class="pips" style="--n:2"></i><b>2</b></span><span class="rt__val rt__val--meta" aria-label="with the library: solved on the first execution"><i class="pips" style="--n:0"></i><b>0</b></span></li>
+              <li><span class="rt__name">Test Tube Insertion</span><span class="rt__val" aria-label="without the library: 3 retries"><i class="pips" style="--n:3"></i><b>3</b></span><span class="rt__val rt__val--meta" aria-label="with the library: solved on the first execution"><i class="pips" style="--n:0"></i><b>0</b></span></li>
+              <li><span class="rt__name">Pen Drawing</span><span class="rt__val" aria-label="without the library: 3 retries"><i class="pips" style="--n:3"></i><b>3</b></span><span class="rt__val rt__val--meta" aria-label="with the library: solved on the first execution"><i class="pips" style="--n:0"></i><b>0</b></span></li>
+              <li><span class="rt__name">Lemon Grasping</span><span class="rt__val" aria-label="without the library: 2 retries"><i class="pips" style="--n:2"></i><b>2</b></span><span class="rt__val rt__val--meta" aria-label="with the library: 1 retry"><i class="pips" style="--n:1"></i><b>1</b></span></li>
+              <li><span class="rt__name">Block Stacking</span><span class="rt__val" aria-label="without the library: 2 retries"><i class="pips" style="--n:2"></i><b>2</b></span><span class="rt__val rt__val--meta" aria-label="with the library: 1 retry"><i class="pips" style="--n:1"></i><b>1</b></span></li>
+              <li><span class="rt__name">Shape Sorting</span><span class="rt__val" aria-label="without the library: 2 retries"><i class="pips" style="--n:2"></i><b>2</b></span><span class="rt__val rt__val--meta" aria-label="with the library: 1 retry"><i class="pips" style="--n:1"></i><b>1</b></span></li>
+              <li><span class="rt__name">Drawer Opening</span><span class="rt__val rt__val--fail" aria-label="without the library: not solved"><i class="pips" style="--n:5"></i><b>unsolved</b></span><span class="rt__val rt__val--meta" aria-label="with the library: 3 retries"><i class="pips" style="--n:3"></i><b>3</b></span></li>
+            </ul>
+          </div>
+          <div class="rt__group">
+            <div class="rt__head"><span><b>ARX X5</b>Bimanual</span><span>Without</span><span>With Meta</span></div>
+            <ul>
+              <li><span class="rt__name">Cloth Folding</span><span class="rt__val" aria-label="without the library: 5 retries"><i class="pips" style="--n:5"></i><b>5</b></span><span class="rt__val rt__val--meta" aria-label="with the library: 1 retry"><i class="pips" style="--n:1"></i><b>1</b></span></li>
+              <li><span class="rt__name">Basket Handover</span><span class="rt__val rt__val--fail" aria-label="without the library: not solved"><i class="pips" style="--n:5"></i><b>unsolved</b></span><span class="rt__val rt__val--meta" aria-label="with the library: 1 retry"><i class="pips" style="--n:1"></i><b>1</b></span></li>
+              <li><span class="rt__name">Lemon Pick-and-Place</span><span class="rt__val" aria-label="without the library: 4 retries"><i class="pips" style="--n:4"></i><b>4</b></span><span class="rt__val rt__val--meta" aria-label="with the library: 2 retries"><i class="pips" style="--n:2"></i><b>2</b></span></li>
+              <li><span class="rt__name">Cooperative Lifting</span><span class="rt__val" aria-label="without the library: 4 retries"><i class="pips" style="--n:4"></i><b>4</b></span><span class="rt__val rt__val--meta" aria-label="with the library: 2 retries"><i class="pips" style="--n:2"></i><b>2</b></span></li>
+              <li><span class="rt__name">Block Stacking</span><span class="rt__val" aria-label="without the library: 5 retries"><i class="pips" style="--n:5"></i><b>5</b></span><span class="rt__val rt__val--meta" aria-label="with the library: 2 retries"><i class="pips" style="--n:2"></i><b>2</b></span></li>
+              <li><span class="rt__name">Garment Folding</span><span class="rt__val rt__val--fail" aria-label="without the library: not solved"><i class="pips" style="--n:5"></i><b>unsolved</b></span><span class="rt__val rt__val--meta" aria-label="with the library: 2 retries"><i class="pips" style="--n:2"></i><b>2</b></span></li>
+            </ul>
+          </div>
         </div>
         <figcaption>
-          <span><b>Task generation.</b> From practice priorities to a reviewed proposal to a&nbsp;frozen&nbsp;task.</span>
-          <span class="tag">Fig. 1</span>
+          <span><b>Retries to first success.</b> Each run has one initial execution and up to five retries; 0 means the first execution&nbsp;succeeded.</span>
+          <span class="tag">Table 1</span>
         </figcaption>
       </figure>
+
+      <div id="hardware-demos"></div>
+      <script src="assets/hardware/gallery.js?v=3" defer></script>
     </div>
   </section>
 
-  <!-- ───────────────────────── 02 the player ───────────────────────── -->
-  <section class="sec" id="player">
-    <div class="wrap">
-      <div class="sec__intro">
-        <div class="sec__head">
-          <span class="idx">02</span>
-          <h2>The Player</h2>
-          <p class="lede">A Player learns each task through interaction, round&nbsp;by&nbsp;round.</p>
-        </div>
-
-        <div class="sec__body prose">
-          <p>Each round, the <strong>Player</strong> writes a robot program, runs it in simulation, and checks the result against what it expected. What it observes guides the&nbsp;next&nbsp;version.</p>
-          <p>When it succeeds, the Player tests its program on unseen seeds and reflects on how it learned. That record goes to&nbsp;the&nbsp;coaches.</p>
-        </div>
-      </div>
-
-      <figure class="media media--tight">
-        <div class="frame player player--loop" data-player data-silent>
-          <video muted loop playsinline preload="none" poster="assets/img/s02-player.jpg" aria-label="The Player's learning loop, animated">
-            <source src="assets/video/s02-player.mp4" type="video/mp4">
-          </video>
-        </div>
-        <figcaption>
-          <span><b>The learning loop.</b> One round of a bowl-placement run: analyze, program, predict,&nbsp;execute,&nbsp;check.</span>
-          <span class="tag">Fig. 2</span>
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ───────────────────────── 03 coach team ───────────────────────── -->
-  <section class="sec band--dark" id="coach">
-    <div class="wrap">
-      <div class="sec__intro">
-        <div class="sec__head">
-          <span class="idx">03</span>
-          <h2>The Coach Team</h2>
-          <p class="lede">What each Player learns is distilled into a shared Meta&nbsp;Library.</p>
-        </div>
-
-        <div class="sec__body prose">
-          <p><strong>Assistant Coaches</strong> read learning records and write guidance: a strategic roadmap, and tactics for resolving specific uncertainties. The solutions themselves are&nbsp;left&nbsp;out.</p>
-          <p>A <strong>Verifier</strong> gives the guidance to a fresh Player under the same budget. It is accepted only if the Player learns faster and still succeeds on unseen seeds; otherwise it is sent back&nbsp;for&nbsp;revision.</p>
-          <p>A <strong>Global Coach</strong> merges accepted guidance from many tasks into a single <strong>Meta Library</strong> that later Players&nbsp;build&nbsp;on.</p>
-        </div>
-      </div>
-
-      <figure class="media media--tight">
-        <div class="frame player player--loop" data-player data-silent>
-          <video muted loop playsinline preload="none" poster="assets/img/s03-coach.jpg" aria-label="The Coach Team, animated">
-            <source src="assets/video/s03-coach.mp4" type="video/mp4">
-          </video>
-        </div>
-        <figcaption>
-          <span><b>The Coach Team.</b> Guidance is written, verified, and consolidated into the&nbsp;Meta&nbsp;Library.</span>
-          <span class="tag">Fig. 3</span>
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ───────────────────────── 04 simulation ───────────────────────── -->
+  <!-- ───────────────────── results 02 · simulation ───────────────────── -->
   <section class="sec" id="sim">
     <div class="wrap">
-      <div class="sec__head">
-        <span class="idx">04</span>
-        <h2>Simulation</h2>
-        <p class="lede">With the frozen Meta Library, two-round solve rates are <strong>at least 2.5×</strong> the unguided baseline on both benchmarks. By round eight, agents solve <strong>90% of unseen tasks on LIBERO</strong> and <strong>84% on RoboTwin 2.0</strong>.</p>
+      <div class="sec__head sec__head--wide">
+        <span class="idx">Results · 02</span>
+        <h2>In two rounds, 2.5× as many tasks&nbsp;learned.</h2>
+        <p class="lede">On 90 unseen tasks from LIBERO and RoboTwin&nbsp;2.0, agents guided by the frozen Meta Library learn <strong>43 within two rounds</strong>; unguided agents learn&nbsp;17. By round eight, they solve <strong>90%</strong> of the LIBERO tasks and <strong>84%</strong> of the RoboTwin&nbsp;2.0&nbsp;tasks.</p>
       </div>
 
       <div class="sim-results media--tight" hidden>
@@ -250,11 +218,11 @@
         </div>
         <div class="sim-grid">
           <figure id="sim-libero" aria-labelledby="libero-title">
-            <figcaption><h4 id="libero-title">LIBERO-40</h4><span class="tag">Fig. 4</span></figcaption>
+            <figcaption><h4 id="libero-title">LIBERO-40</h4><span class="tag">Fig. 1</span></figcaption>
             <p>Single arm &middot; 40 tasks</p>
           </figure>
           <figure id="sim-robotwin" aria-labelledby="robotwin-title">
-            <figcaption><h4 id="robotwin-title">RoboTwin 2.0</h4><span class="tag">Fig. 5</span></figcaption>
+            <figcaption><h4 id="robotwin-title">RoboTwin 2.0</h4><span class="tag">Fig. 2</span></figcaption>
             <p>Bimanual &middot; 50 tasks</p>
           </figure>
         </div>
@@ -266,11 +234,11 @@
         </div>
         <div class="sim-grid">
           <figure id="sim-libero-outcomes" aria-labelledby="libero-outcomes-title">
-            <figcaption><h4 id="libero-outcomes-title">LIBERO-40</h4><span class="tag">Fig. 4</span></figcaption>
+            <figcaption><h4 id="libero-outcomes-title">LIBERO-40</h4><span class="tag">Fig. 1</span></figcaption>
             <p>Single arm &middot; 40 tasks</p>
           </figure>
           <figure id="sim-robotwin-outcomes" aria-labelledby="robotwin-outcomes-title">
-            <figcaption><h4 id="robotwin-outcomes-title">RoboTwin 2.0</h4><span class="tag">Fig. 5</span></figcaption>
+            <figcaption><h4 id="robotwin-outcomes-title">RoboTwin 2.0</h4><span class="tag">Fig. 2</span></figcaption>
             <p>Bimanual &middot; 50 tasks</p>
           </figure>
         </div>
@@ -289,17 +257,202 @@
     </div>
   </section>
 
-  <!-- ───────────────────────── 05 real world ───────────────────────── -->
-  <section class="sec band--dark" id="real">
+  <!-- ─────────────────────────── how ─────────────────────────── -->
+  <!-- The turn from results to method. -->
+  <section class="how band--dark" id="how">
     <div class="wrap">
-      <div class="sec__head" style="max-width:100%">
-        <span class="idx">05</span>
-        <h2 style="max-width:none; text-wrap:balance">The same&nbsp;library, on&nbsp;hardware</h2>
-        <p class="lede" style="max-width:100%;margin-top:12px;text-wrap:balance">Agents use the frozen Meta Library from simulation to plan and refine actions on Franka and ARX. Without retraining, they solve <strong>all 13 unseen single-arm and bimanual tasks</strong>, averaging <strong>1.2&nbsp;retries per task</strong>.</p>
+      <span class="idx">Method</span>
+      <h2 class="how__q">How do we get there?</h2>
+      <p class="how__a">Not by storing solutions. Agents play in simulation, and L<sup>2</sup> keeps <em>how they learned</em>: guidance stays only if it measurably helps a fresh agent learn the same&nbsp;task.</p>
+      <ol class="how__steps">
+        <li><a href="#play"><i>01</i>Autonomous Play</a></li>
+        <li><a href="#player"><i>02</i>The Player</a></li>
+        <li><a href="#coach"><i>03</i>The Coach Team</a></li>
+        <li><a href="#library"><i>04</i>The Meta Library</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ───────────────────── method 01 · autonomous play ───────────────────── -->
+  <section class="sec" id="play" data-nav="how">
+    <div class="wrap">
+      <div class="sec__intro">
+        <div class="sec__head">
+          <span class="idx">Method · 01</span>
+          <h2>Autonomous Play</h2>
+          <p class="lede">No target task is given in advance. The system chooses what to&nbsp;practice&nbsp;itself.</p>
+        </div>
+
+        <div class="sec__body prose">
+          <p>Play exists to produce learning experience, not skills. A <strong>Task Proposer</strong> picks what to practice next by what can still be learned from it: uncovered task families, tasks that still fail, and solved tasks worth solving faster.</p>
+          <p>A <strong>Task Generator</strong> builds each proposal in simulation, with a goal checker and fixed seeds. No task is written by hand.</p>
+        </div>
       </div>
 
-      <div id="hardware-demos"></div>
-      <script src="assets/hardware/gallery.js" defer></script>
+      <figure class="media media--tight">
+        <div class="frame player player--loop" data-player data-silent>
+          <video muted loop playsinline preload="none" poster="assets/img/s01-play.jpg" aria-label="Task generation, animated">
+            <source src="assets/video/s01-play.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption>
+          <span><b>Task generation.</b> From practice priorities to a reviewed proposal to a&nbsp;frozen&nbsp;task.</span>
+          <span class="tag">Fig. 3</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ───────────────────── method 02 · the player ───────────────────── -->
+  <section class="sec band--dark" id="player" data-nav="how">
+    <div class="wrap">
+      <div class="sec__intro">
+        <div class="sec__head">
+          <span class="idx">Method · 02</span>
+          <h2>The Player</h2>
+          <p class="lede">A Player learns each task through interaction, round&nbsp;by&nbsp;round.</p>
+        </div>
+
+        <div class="sec__body prose">
+          <p>Each round, the <strong>Player</strong> writes a robot program, predicts what it will do, runs it in simulation, and checks the outcome against the prediction. What it observes guides the next version.</p>
+          <p>When it succeeds, the Player tests its program on unseen seeds and reflects on how it learned. That record, not the final program, is what play passes on.</p>
+        </div>
+      </div>
+
+      <figure class="media media--tight">
+        <div class="frame player player--loop" data-player data-silent>
+          <video muted loop playsinline preload="none" poster="assets/img/s02-player.jpg" aria-label="The Player's learning loop, animated">
+            <source src="assets/video/s02-player.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption>
+          <span><b>The learning loop.</b> One round of a bowl-placement run: analyze, program, predict,&nbsp;execute,&nbsp;check.</span>
+          <span class="tag">Fig. 4</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ───────────────────── method 03 · coach team ───────────────────── -->
+  <section class="sec" id="coach" data-nav="how">
+    <div class="wrap">
+      <div class="sec__intro">
+        <div class="sec__head">
+          <span class="idx">Method · 03</span>
+          <h2>The Coach Team</h2>
+          <p class="lede">Each learning record is distilled into guidance, and the guidance has to prove&nbsp;itself.</p>
+        </div>
+
+        <div class="sec__body prose">
+          <p><strong>Assistant Coaches</strong> read learning records and write guidance: a strategic roadmap, and tactics for resolving specific uncertainties. The solutions themselves are left out.</p>
+          <p>A <strong>Verifier</strong> gives the guidance to a fresh Player on the same task, under the same budget. It is accepted only if that Player needs no more rounds than without it and does no worse on unseen seeds; otherwise it goes back for revision.</p>
+          <p>A <strong>Global Coach</strong> consolidates accepted guidance across tasks into a single <strong>Meta Library</strong> that later Players build on.</p>
+        </div>
+      </div>
+
+      <figure class="media media--tight">
+        <div class="frame player player--loop" data-player data-silent>
+          <video muted loop playsinline preload="none" poster="assets/img/s03-coach.jpg" aria-label="The Coach Team, animated">
+            <source src="assets/video/s03-coach.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption>
+          <span><b>The Coach Team.</b> Guidance is written, verified, and consolidated into the&nbsp;Meta&nbsp;Library.</span>
+          <span class="tag">Fig. 5</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ───────────────────── method 04 · meta library ───────────────────── -->
+  <!-- The form of the library, after paper Fig. 6: a roadmap, and two tactics in
+       abbreviated form. Deliberately no counts: this shows what an entry looks
+       like, not how many there are. -->
+  <section class="sec band--dark" id="library" data-nav="how">
+    <div class="wrap">
+      <div class="sec__intro">
+        <div class="sec__head">
+          <span class="idx">Method · 04</span>
+          <h2>The Meta Library</h2>
+          <p class="lede">What simulation leaves behind is not a set of skills. It is a way of&nbsp;learning.</p>
+        </div>
+
+        <div class="sec__body prose">
+          <p><strong>Strategy</strong> is a roadmap that orders a Player&rsquo;s learning, from stating what counts as completion to accepting success only on the final object state. Every repair is followed by a rerun.</p>
+          <p><strong>Tactics</strong> attach where a step leaves a question open. Each one states when it applies, how to obtain the evidence, and which decision follows each outcome, including an inconclusive one.</p>
+        </div>
+      </div>
+
+      <figure class="media media--tight">
+        <div class="lib">
+          <div class="lib__part">
+            <p class="lib__label"><b>Strategy</b><span>what to learn, in&nbsp;what&nbsp;order</span></p>
+            <div class="lib__main">
+              <span class="lib__loop" aria-hidden="true"><i>rerun</i></span>
+              <ol class="lib__road">
+                <li>Fix the completion contract</li>
+                <li>Ground only what changes the first attempt</li>
+                <li>Make the first full attempt the experiment</li>
+                <li>Locate the earliest stage reached</li>
+                <li>Repair only that link, then rerun</li>
+                <li>Accept only on the final object state</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="lib__part lib__part--tactics">
+            <p class="lib__label"><b>Tactics</b><span>how to find out, not&nbsp;what&nbsp;to&nbsp;do</span></p>
+            <div class="lib__main lib__tactics">
+              <article class="tactic tactic--a">
+                <p class="tactic__ask"><span>At step 2</span>is this the right target?</p>
+                <div class="tactic__card">
+                  <h3>Check what the detector selected</h3>
+                  <dl>
+                    <dt>When</dt><dd>a detector picks the target</dd>
+                    <dt>Method</dt><dd>overlay its selection on the raw image</dd>
+                    <dt class="is-wide">Outcome</dt>
+                    <dd class="is-wide"><ul>
+                      <li><span>matches</span><b>proceed</b></li>
+                      <li><span>wrong target</span><b>revise the targeting</b></li>
+                      <li><span>ambiguous</span><b>seek another view</b></li>
+                    </ul></dd>
+                  </dl>
+                </div>
+              </article>
+              <article class="tactic tactic--b">
+                <p class="tactic__ask"><span>At step 4</span>did the object come along with the hand?</p>
+                <div class="tactic__card">
+                  <h3>Decide possession with the required lift</h3>
+                  <dl>
+                    <dt>When</dt><dd>pickup is uncertain</dd>
+                    <dt>Method</dt><dd>compare the object&rsquo;s motion with the hand&rsquo;s</dd>
+                    <dt class="is-wide">Outcome</dt>
+                    <dd class="is-wide"><ul>
+                      <li><span>follows</span><b>continue</b></li>
+                      <li><span>slips</span><b>repair the grasp first</b></li>
+                      <li><span>unclear</span><b>let the next motion test it</b></li>
+                    </ul></dd>
+                  </dl>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+        <figcaption>
+          <span><b>Form of the Meta Library.</b> Two tactics, abbreviated. Neither part prescribes robot actions; the program remains the Player&rsquo;s&nbsp;own.</span>
+          <span class="tag">Fig. 6</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── abstract ─────────────────────────── -->
+  <!-- Verbatim from paper/sections/abstract.tex. -->
+  <section class="abstract abstract--sec band wrap" id="abstract">
+    <div class="prose">
+      <span class="idx">Paper</span>
+      <h2>Abstract</h2>
+      <p>The open-ended nature of the physical world makes it impractical for robots to master in advance every skill they may need. Robotic generalization need not rely solely on pre-acquired capabilities, but can also arise from the ability to acquire new ones on demand. Agentic robotics offers a path by treating the physical world as a source of experience, yet what agents retain from it so far is largely how to act, which stays tied to the tasks and environments it came from. Our key insight is that <strong>learning to learn is itself a form of generalization</strong>: knowledge of how to learn can transfer more readily than knowledge of how to act, across tasks and from simulation to the real world. We introduce L<sup>2</sup>, in which agentic robots learn how to learn in simulation and how to act in the real world. Through autonomous play in simulation, agents explore diverse manipulation tasks, and L<sup>2</sup> distills their learning experiences, rather than their solutions, into a Meta Library of strategic and tactical guidance, each piece validated through independent learning trials. At deployment, fresh agents use this frozen library to guide exploration, interpret feedback, and refine their behavior through direct interaction. Within just two learning rounds, L<sup>2</sup> enables agents to learn at least 2.5× as many tasks as the baseline across LIBERO and RoboTwin&nbsp;2.0. The same library, acquired entirely in simulation, transfers directly to single-arm and bimanual robots, solving all 13 unseen real-world tasks with an average of 1.2&nbsp;retries.</p>
     </div>
   </section>
 
@@ -330,7 +483,7 @@
   </div>
 </footer>
 
-<script src="assets/js/simulation.js?v=4" defer></script>
-<script src="assets/js/site.js" defer></script>
+<script src="assets/js/simulation.js?v=5" defer></script>
+<script src="assets/js/site.js?v=4" defer></script>
 </body>
 </html>

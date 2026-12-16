@@ -50,12 +50,13 @@ SPECS: list[dict] = [
     {
         "id": "film-main",
         "out": "film-main",
-        "src": SOURCE_ROOT / "_subclips/full_edit.mp4",
+        # the 剪映 edit with the current method film spliced in (see README);
+        # the page's poster is assets/img/film-poster.jpg and is kept by hand
+        "src": Path("E:/l2_film/film_master_v2.mp4"),
         "kind": "video",
         "w": 1920,
         "crf": 23,
-        "note": "main film, keeps audio",
-        "audio": True,
+        "note": "main film; the master has sound, the web copy is silent",
     },
     {
         "id": "s02",

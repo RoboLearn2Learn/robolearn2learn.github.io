@@ -126,7 +126,7 @@
     const plot = fig.querySelector(".sim-plot");
     function inspect(e) {
       const point = new DOMPoint(e.clientX, e.clientY).matrixTransform(plot.getScreenCTM().inverse());
-      stop();
+      stop(); hands = true;
       show(Math.max(0, Math.min(8, Math.round((point.x - x(0)) / 43))));
     }
     plot.onpointerdown = inspect;
@@ -143,8 +143,8 @@
     };
   }
 
+  let timer, hands = false;          // hands: the viewer has taken the controls
   const charts = results.map(mount);
-  let timer;
   function show(round) {
     slider.value = number.textContent = round;
     charts.forEach(draw => draw(round));
@@ -154,8 +154,9 @@
     timer = null;
     play.textContent = "Play";
   }
-  slider.oninput = () => { stop(); show(+slider.value); };
+  slider.oninput = () => { hands = true; stop(); show(+slider.value); };
   play.onclick = () => {
+    hands = true;
     if (timer) return stop();
     if (+slider.value === 8) show(0);
     play.textContent = "Pause";
@@ -167,4 +168,22 @@
   document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
   show(2);
   root.hidden = false;
+  // the first time the curves are on screen, sweep the rounds once and come
+  // back to round two, the comparison the heading states; after that, or as
+  // soon as the viewer touches anything, the controls are theirs
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    new IntersectionObserver((entries, obs) => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      obs.disconnect();
+      if (hands || timer) return;
+      show(0);
+      play.textContent = "Pause";
+      timer = setInterval(() => {
+        show(+slider.value + 1);
+        if (+slider.value < 8) return;
+        stop();
+        setTimeout(() => { if (!hands && !timer) show(2); }, 1500);
+      }, 850);
+    }, { threshold: 0.45 }).observe(root.querySelector(".sim-grid"));
+  }
 })();
