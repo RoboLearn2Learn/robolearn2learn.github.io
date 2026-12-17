@@ -25,7 +25,7 @@ not like the paper: the claim, then the evidence, then how it works.
 | anchor      | block |
 |-------------|-------|
 | `#hero`     | opening film |
-| `#overview` | title, authors, links |
+| `#overview` | title, motto, links (author and affiliation lists are left out for now) |
 | `#idea`     | the claim in two lines, and three numbers, each with its baseline |
 | `#film`     | main film (white; dark bands start at `#real`) |
 | `#real`     | results 01, real world: per-task table (paper Table II) + hardware gallery |
