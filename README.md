@@ -36,7 +36,6 @@ not like the paper: the claim, then the evidence, then how it works.
 | `#coach`    | method 03, the coach team — short `s03-coach.mp4` |
 | `#library`  | method 04, the Meta Library: its form, after paper Fig. 6 |
 | `#abstract` | the paper's abstract, verbatim |
-| `#cite`     | BibTeX |
 
 Method sections are numbered on their own (01–04) so that they agree with the
 numbers drawn inside the method shorts. A section with `data-nav="…"` lights

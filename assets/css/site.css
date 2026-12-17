@@ -1493,45 +1493,6 @@ figcaption .tag {
   }
 }
 
-/* ---------- citation ---------- */
-.cite { padding-block: var(--sec-y); }
-.cite__card {
-  position: relative;
-  margin-top: 34px;
-  background: var(--paper-2);
-  border: 1px solid var(--line-2);
-  border-radius: var(--r-card);
-  padding: 26px 26px 24px;
-}
-.cite__card pre {
-  margin: 0;
-  overflow-x: auto;
-  font-family: "JBM", ui-monospace, monospace;
-  font-size: 12.5px;
-  line-height: 1.85;
-  letter-spacing: 0;
-  color: var(--ink-2);
-  tab-size: 2;
-}
-.cite__copy {
-  position: absolute;
-  top: 14px; right: 14px;
-  height: 30px;
-  padding: 0 12px;
-  border-radius: var(--r-pill);
-  border: 1px solid var(--line);
-  background: var(--paper);
-  font: inherit;
-  font-family: "JBM", ui-monospace, monospace;
-  font-size: 9.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-  cursor: pointer;
-  transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
-}
-.cite__copy:hover { border-color: var(--gold); color: var(--ink); }
-
 /* ---------- footer ---------- */
 .foot {
   padding-block: 52px 56px;

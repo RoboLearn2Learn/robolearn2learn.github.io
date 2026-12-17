@@ -41,7 +41,6 @@
     <li><a href="#sim">Simulation</a></li>
     <li><a href="#how">Method</a></li>
     <li><a href="#abstract">Abstract</a></li>
-    <li><a href="#cite">Cite</a></li>
   </ul>
   <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">Sections</button>
   <div class="nav__bar" id="nav-bar"></div>
@@ -91,7 +90,6 @@
       <span class="btn is-pending">arXiv <span class="soon">Soon</span></span>
       <span class="btn is-pending">Code <span class="soon">Soon</span></span>
       <span class="btn is-pending">Meta Library <span class="soon">Soon</span></span>
-      <span class="btn is-pending">BibTeX <span class="soon">Soon</span></span>
     </div>
   </section>
 
@@ -430,23 +428,6 @@
       <span class="idx">Paper</span>
       <h2>Abstract</h2>
       <p>The open-ended nature of the physical world makes it impractical for robots to master in advance every skill they may need. Robotic generalization need not rely solely on pre-acquired capabilities, but can also arise from the ability to acquire new ones on demand. Agentic robotics offers a path by treating the physical world as a source of experience, yet what agents retain from it so far is largely how to act, which stays tied to the tasks and environments it came from. Our key insight is that <strong>learning to learn is itself a form of generalization</strong>: knowledge of how to learn can transfer more readily than knowledge of how to act, across tasks and from simulation to the real world. We introduce L<sup>2</sup>, in which agentic robots learn how to learn in simulation and how to act in the real world. Through autonomous play in simulation, agents explore diverse manipulation tasks, and L<sup>2</sup> distills their learning experiences, rather than their solutions, into a Meta Library of strategic and tactical guidance, each piece validated through independent learning trials. At deployment, fresh agents use this frozen library to guide exploration, interpret feedback, and refine their behavior through direct interaction. Within just two learning rounds, L<sup>2</sup> enables agents to learn at least 2.5× as many tasks as the baseline across LIBERO and RoboTwin&nbsp;2.0. The same library, acquired entirely in simulation, transfers directly to single-arm and bimanual robots, solving all 13 unseen real-world tasks with an average of 1.2&nbsp;retries.</p>
-    </div>
-  </section>
-
-  <!-- ───────────────────────── citation ───────────────────────── -->
-  <section class="cite wrap" id="cite">
-    <div class="prose">
-      <span class="idx">Cite</span>
-      <h2>BibTeX</h2>
-    </div>
-    <div class="cite__card prose">
-      <button class="cite__copy" type="button" data-copy>Copy</button>
-      <pre><code id="bibtex">@inproceedings{l2_learn_to_learn,
-  title     = {L$^2$: Let Agentic Robots Learn to Learn},
-  author    = {Wang, Zizhuo and Ying, Jixuan and Peng, Bo and Weng, Xiaohong and Zheng, Kecan and Yang, Zhenyi and Wang, Lubin and Li, Sihang and Tian, Xiaoyu and Li, Yiming},
-  year      = {2026},
-  note      = {Project page: https://robolearn2learn.github.io}
-}</code></pre>
     </div>
   </section>
 

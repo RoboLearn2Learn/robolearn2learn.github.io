@@ -78,7 +78,7 @@
   /* ── reveal ──────────────────────────────────────────────────── */
   if (!reduced && "IntersectionObserver" in window) {
     const targets = document.querySelectorAll(
-      ".sec__head, .sec__body, .abstract .prose, .stats, .media, .split > *, .tile, .cite__card, " +
+      ".sec__head, .sec__body, .abstract .prose, .stats, .media, .split > *, .tile, " +
       ".idea__claim, .idea__sub, .film .player, .how .wrap > *"
     );
     const ro = new IntersectionObserver((entries, obs) => {
@@ -269,28 +269,4 @@
     sync();
   });
 
-  /* ── copy bibtex ─────────────────────────────────────────────── */
-  document.querySelectorAll("[data-copy]").forEach(btn => {
-    btn.addEventListener("click", async () => {
-      const code = document.getElementById("bibtex");
-      if (!code) return;
-      const text = code.textContent;
-      try {
-        await navigator.clipboard.writeText(text);
-      } catch {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        ta.remove();
-      }
-      const old = btn.textContent;
-      btn.textContent = "Copied";
-      setTimeout(() => { btn.textContent = old; }, 1600);
-    });
-  });
 })();
