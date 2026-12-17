@@ -19,11 +19,23 @@
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23050506'/%3E%3Ctext x='19' y='28' font-family='Helvetica,Arial,sans-serif' font-size='18' font-weight='600' fill='%23f4f3f0' text-anchor='middle'%3EL%3Ctspan baseline-shift='super' font-size='11' fill='%23bfa173'%3E2%3C/tspan%3E%3C/text%3E%3C/svg%3E" />
 
-<script>document.documentElement.classList.add("js")</script>
+<script>
+document.documentElement.classList.add("js");
+/* The opening film holds the page: nobody scrolls past the poster while the
+   film is still loading. site.js lifts the hold when the first frame can
+   play; the timer here is only a backstop so the page can never stay stuck. */
+(function () {
+  var d = document.documentElement;
+  if (!location.hash && window.matchMedia("(min-width: 701px) and (min-height: 521px) and (prefers-reduced-motion: no-preference)").matches) {
+    d.classList.add("hero-wait");
+    setTimeout(function () { d.classList.remove("hero-wait"); }, 20000);
+  }
+})();
+</script>
 <link rel="preload" href="assets/img/hero-poster.jpg" as="image" fetchpriority="high" />
 <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="assets/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="assets/css/site.css?v=4" />
+<link rel="stylesheet" href="assets/css/site.css?v=5" />
 <link rel="stylesheet" href="assets/css/simulation.css?v=5" />
 </head>
 <body>
@@ -59,7 +71,8 @@
     <div class="hero__pin">
       <video class="hero__media" autoplay muted loop playsinline preload="auto"
              poster="assets/img/hero-poster.jpg" aria-label="L² opening film">
-        <source src="assets/video/hero.mp4" type="video/mp4">
+        <source src="assets/video/hero.mp4?v=2" type="video/mp4" media="(min-width: 901px)">
+        <source src="assets/video/hero-720.mp4" type="video/mp4">
       </video>
       <div class="hero__veil" aria-hidden="true"></div>
 
@@ -75,6 +88,7 @@
         Scroll
       </a>
       <span class="hero__load" aria-hidden="true"></span>
+      <span class="hero__wait" aria-hidden="true">Loading the film</span>
     </div>
   </section>
 
@@ -442,6 +456,6 @@
 </footer>
 
 <script src="assets/js/simulation.js?v=5" defer></script>
-<script src="assets/js/site.js?v=4" defer></script>
+<script src="assets/js/site.js?v=5" defer></script>
 </body>
 </html>

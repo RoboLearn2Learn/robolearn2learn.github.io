@@ -54,6 +54,16 @@ The nav stays off screen while the opening film and its title hold the frame,
 and slides in once the page has scrolled past them. The hero poster is frame 0
 of the film and is preloaded, so the first paint is the picture.
 
+On a fresh load the opening film also holds the page: `<head>` sets
+`.hero-wait` on the root, the scroll cue is replaced by "Loading the film",
+and wheel, touch, scroll keys and anchor jumps are refused until the film can
+play (`canplay` in `site.js`, or an error, or a 20 s backstop timer). Nothing
+of the hold applies to the stacked layout (≤ 700 px wide, ≤ 520 px tall, or
+reduced motion), to deep links, or to a restored scroll position. The film
+itself is `assets/video/hero.mp4` (1080p30, 5.6 MB) on wide screens and
+`assets/video/hero-720.mp4` (720p30, 2.7 MB) elsewhere, both cut from
+`E:/l2_hero_v1/hero_v1_master_1080p60.mp4`.
+
 ## Swapping in media
 
 ```powershell

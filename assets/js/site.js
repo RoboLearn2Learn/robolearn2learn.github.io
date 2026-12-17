@@ -102,9 +102,52 @@
   const heroVideo = hero && hero.querySelector("video.hero__media");
   if (heroVideo) {
     const ready = () => hero.classList.add("is-ready");
+    const go = () => { const p = heroVideo.play(); if (p && p.catch) p.catch(() => {}); }; // may be refused; poster stays
+
+    /* The opening film holds the page: <head> sets .hero-wait on a fresh load
+       at the top, and the hold is lifted as soon as the film can play (or has
+       failed, or the backstop timer fires), so nobody scrolls away from a
+       poster that is still loading. The scrollbar stays where it is; wheel,
+       touch, scroll keys and anchor jumps are simply refused. */
+    const doc = document.documentElement;
+    const scrollKeys = new Set([" ", "Spacebar", "PageDown", "PageUp", "ArrowDown", "ArrowUp", "End", "Home"]);
+    const onKey = e => {
+      if (!e.metaKey && !e.ctrlKey && !e.altKey && scrollKeys.has(e.key) && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) held(e);
+    };
+    const held = e => {
+      if (!doc.classList.contains("hero-wait")) { release(); return; }
+      e.preventDefault();
+    };
+    const snapBack = () => {
+      if (!doc.classList.contains("hero-wait")) { release(); return; }
+      if (window.scrollY !== 0) window.scrollTo(0, 0);
+    };
+    const onShow = () => { if (window.scrollY !== 0) release(); };
+    const release = () => {
+      doc.classList.remove("hero-wait");
+      window.removeEventListener("wheel", held);
+      window.removeEventListener("touchmove", held);
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("scroll", snapBack);
+      window.removeEventListener("pageshow", onShow);
+    };
+    if (doc.classList.contains("hero-wait")) {
+      if (window.scrollY !== 0) release();
+      else {
+        window.addEventListener("wheel", held, { passive: false });
+        window.addEventListener("touchmove", held, { passive: false });
+        window.addEventListener("keydown", onKey);
+        window.addEventListener("scroll", snapBack, { passive: true });
+        window.addEventListener("pageshow", onShow);
+        heroVideo.addEventListener("canplay", release, { once: true });
+        heroVideo.addEventListener("playing", release, { once: true });
+        heroVideo.addEventListener("error", release, { once: true });
+        setTimeout(release, 20000);
+      }
+    }
+
     if (heroVideo.readyState >= 2) ready();
     else heroVideo.addEventListener("canplay", ready, { once: true });
-    const go = () => { const p = heroVideo.play(); if (p && p.catch) p.catch(() => {}); }; // may be refused; poster stays
     go();
     // the opening film rests while it is off screen, like every other clip
     if ("IntersectionObserver" in window) {

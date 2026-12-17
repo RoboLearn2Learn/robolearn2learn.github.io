@@ -264,8 +264,28 @@ p:last-child { margin-bottom: 0; }
 }
 @keyframes hero-in { from { opacity: 0; } }
 
-/* a hairline at the foot of the frame while the film is still buffering */
-.hero__load { display: none; }
+/* a hairline at the foot of the frame while the film is still buffering,
+   and a quiet label in place of the scroll cue; the cue only appears once
+   there is a film to scroll away from */
+.hero__load, .hero__wait { display: none; }
+.js .hero:not(.is-ready) .hero__cue { opacity: 0; pointer-events: none; }
+.js .hero:not(.is-ready) .hero__wait {
+  display: block;
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  z-index: 4;
+  transform: translateX(-50%);
+  color: rgba(244, 243, 240, 0.55);
+  font-family: "JBM", ui-monospace, monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: hero-wait 2.2s ease-in-out infinite;
+}
+@keyframes hero-wait { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.9; } }
+.hero__media.is-placeholder { opacity: 1; }
 .js .hero:not(.is-ready) .hero__load {
   display: block;
   position: absolute;
@@ -452,7 +472,8 @@ p:last-child { margin-bottom: 0; }
   }
   .hero__veil,
   .hero__pin::after,
-  .hero__cue { display: none; }
+  .hero__cue,
+  .hero__wait { display: none; }
   .hero__title {
     position: relative;
     inset: auto;
@@ -1538,7 +1559,7 @@ figcaption .tag {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal, .nav { transition: none !important; }
-  .hero__media, .hero__load { animation: none !important; }
+  .hero__media, .hero__load, .hero__wait { animation: none !important; }
   .reveal { opacity: 1; transform: none; }
   .hero__cue i { animation: none; }
 }

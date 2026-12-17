@@ -40,12 +40,13 @@ SPECS: list[dict] = [
     {
         "id": "hero",
         "out": "hero",
-        "src": SOURCE_ROOT / "intro/out/intro_cover_1080p60.mp4",
+        "src": Path("E:/l2_hero_v1/hero_v1_master_1080p60.mp4"),
         "kind": "video",
         "w": 1920,
-        "crf": 23,
+        "crf": 28,
+        "fps": 30,
         "dur": None,
-        "note": "opening film, silent, loops",
+        "note": "opening film, silent, loops; the 720p copy (hero-720.mp4, crf 28) is encoded by hand",
     },
     {
         "id": "film-main",
@@ -136,7 +137,7 @@ def encode(spec: dict) -> Path:
     if spec.get("dur"):
         cmd += ["-t", str(spec["dur"])]
     cmd += [
-        "-vf", f"scale='min({spec['w']},iw)':-2:flags=lanczos",
+        "-vf", f"scale='min({spec['w']},iw)':-2:flags=lanczos" + (f",fps={spec['fps']}" if spec.get("fps") else ""),
         "-c:v", "libx264",
         "-profile:v", "high",
         "-pix_fmt", "yuv420p",
